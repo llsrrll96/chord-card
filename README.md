@@ -1,6 +1,17 @@
 # Chord Card 🎸
 
-기타 코드(음 이름) 암기용 랜덤 카드 앱. React + Vite, DB 없음.
+기타 음 이름 암기용 랜덤 카드 앱. React + Vite, DB 없음.
+
+## 기능
+
+- **연습 방식**
+  - 음 카드: 음 이름이 크게 나오면 기타에서 잡아 보기
+  - 지판 누르기: 음 이름이 나오면 지판에서 그 위치를 탭 (6번줄 / 5번줄 / 둘 다)
+- **음 종류**: 기본음(7) / 샵·플랫(14, ♯ ♭ 악보 기호) / 전체(21)
+- 카드 개수, 카드당 제한 시간 설정 (기본 2초, 지판 모드는 8초 / 0초 = 타이머 없음)
+- 지판은 실제 기타처럼 헤드스톡·넛·프렛·인레이가 있고, 화면 폭 640px 이상이면 **가로**(연주자 시점: 넛이 왼쪽, 1번줄이 위), 그보다 좁으면 **세로**(헤드스톡이 위)로 자동 전환
+- 지판 모드: 정답이면 청록색 표시, 오답·시간 초과면 정답 위치를 보여 주고 다음 카드로
+- 조작: `→` / `Enter` 다음(건너뛰기), `Space` 일시정지, `Esc` 종료
 
 ## Docker로 실행
 
@@ -17,6 +28,8 @@ docker compose --profile test run --rm test
 
 종료: `Ctrl+C` 후 `docker compose --profile dev down`
 
+휴대폰에서 확인하려면 같은 와이파이에서 `http://<PC의 IP>:5173` 으로 접속합니다.
+
 ## Docker 없이
 
 ```bash
@@ -26,14 +39,17 @@ npm test        # 테스트
 npm run build   # dist/ 생성
 ```
 
-## 무료 배포
+## 배포 (Cloudflare)
 
-`npm run build` 결과물 `dist/` 를 Netlify / Cloudflare Pages / GitHub Pages 에 올리면 됩니다.
-(Netlify·Cloudflare Pages: Build command `npm run build`, Output `dist`)
+`main` 브랜치에 push 하면 자동 빌드·배포됩니다. (`wrangler.jsonc` 에 `dist/` 가 정적 에셋으로 지정돼 있습니다.)
 
-## 조작
+## 구조
 
-- 버전: 기본음(7) / 샵·플랫(14, ♯ ♭ 악보 기호) / 전체(21)
-- 기본 제한 시간 2초
-- `→` / `Enter` 다음, `Space` 일시정지, `Esc` 종료
-- 제한 시간 0초 = 타이머 없이 직접 넘기기
+```
+src/
+  lib/deck.js          음 목록, 셔플, 덱 생성
+  lib/fretboard.js     음 → 프렛 위치 계산 (표준 튜닝), 정답 판정
+  components/          Setup / Play / Fretboard(세로·가로) / End ...
+  hooks/useMediaQuery  화면 폭에 따라 가로/세로 전환
+  index.css            디자인 토큰(CSS 변수) + 스타일
+```

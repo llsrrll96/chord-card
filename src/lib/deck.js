@@ -1,6 +1,6 @@
 // 악보에서 쓰는 기호: ♯ (U+266F), ♭ (U+266D)
-export const SHARP = '♯'
-export const FLAT = '♭'
+export const SHARP = '\u266F'
+export const FLAT = '\u266D'
 
 export const NATURAL = ['C', 'D', 'E', 'F', 'G', 'A', 'B']
 export const SHARPS = NATURAL.map((n) => n + SHARP)
@@ -8,10 +8,15 @@ export const FLATS = NATURAL.map((n) => n + FLAT)
 export const ACCIDENTAL = [...SHARPS, ...FLATS]
 export const FULL = [...NATURAL, ...ACCIDENTAL]
 
-export const MODES = {
-  natural: { label: '기본음', sub: `C D E F G A B`, pool: NATURAL },
-  accidental: { label: '샵 / 플랫', sub: `C${SHARP} … B${FLAT}`, pool: ACCIDENTAL },
-  full: { label: '전체', sub: '21개', pool: FULL },
+// 음 종류 (기본음 / 샵·플랫 / 전체)
+export const NOTE_SETS = {
+  natural: { label: '기본음', sample: 'C D E F G A B', pool: NATURAL },
+  accidental: {
+    label: '샵 / 플랫',
+    sample: `C${SHARP} D${SHARP} … A${FLAT} B${FLAT}`,
+    pool: ACCIDENTAL,
+  },
+  full: { label: '전체', sample: '기본음 + 샵 + 플랫', pool: FULL },
 }
 
 // "C♯" → { letter: "C", accidental: "♯" }
