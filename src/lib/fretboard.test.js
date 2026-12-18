@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest'
 import { FULL, NATURAL, SHARP, FLAT } from './deck.js'
-import { noteToPc, fretsFor, isCorrect, buildFretDeck, STRING_OPEN_PC } from './fretboard.js'
+import {
+  noteToPc,
+  fretsFor,
+  isCorrect,
+  buildFretDeck,
+  noteNameAt,
+  prefersFlat,
+  STRING_OPEN_PC,
+} from './fretboard.js'
 
 describe('noteToPc', () => {
   it('기본음', () => {
@@ -92,5 +100,46 @@ describe('buildFretDeck', () => {
       const d = buildFretDeck(NATURAL, 40, 'both')
       for (let i = 1; i < d.length; i++) expect(d[i].note).not.toBe(d[i - 1].note)
     }
+  })
+})
+
+describe('noteNameAt (힌트)', () => {
+  it('6번줄: 개방현 E, 1프렛 F, 2프렛 F♯, 12프렛 E', () => {
+    expect(noteNameAt(6, 0)).toBe('E')
+    expect(noteNameAt(6, 1)).toBe('F')
+    expect(noteNameAt(6, 2)).toBe(`F${SHARP}`)
+    expect(noteNameAt(6, 12)).toBe('E')
+  })
+
+  it('5번줄: 개방현 A, 3프렛 C', () => {
+    expect(noteNameAt(5, 0)).toBe('A')
+    expect(noteNameAt(5, 3)).toBe('C')
+  })
+
+  it('♭ 선호: 6번줄 2프렛은 G♭, 5번줄 1프렛은 B♭', () => {
+    expect(noteNameAt(6, 2, true)).toBe(`G${FLAT}`)
+    expect(noteNameAt(5, 1, true)).toBe(`B${FLAT}`)
+  })
+
+  it('prefersFlat', () => {
+    expect(prefersFlat(`B${FLAT}`)).toBe(true)
+    expect(prefersFlat(`F${SHARP}`)).toBe(false)
+    expect(prefersFlat('C')).toBe(false)
+  })
+
+  it('정답 프렛의 힌트 이름은 문제 음과 같은 음이다 (이명동음 포함)', () => {
+    for (const s of [6, 5]) {
+      for (const n of FULL) {
+        for (const f of fretsFor(n, s)) {
+          const name = noteNameAt(s, f, prefersFlat(n))
+          expect(noteToPc(name)).toBe(noteToPc(n))
+        }
+      }
+    }
+  })
+
+  it('♭ 문제의 정답 위치 힌트는 ♭ 이름 그대로 나온다', () => {
+    const [f] = fretsFor(`B${FLAT}`, 6)
+    expect(noteNameAt(6, f, prefersFlat(`B${FLAT}`))).toBe(`B${FLAT}`)
   })
 })

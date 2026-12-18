@@ -9,6 +9,15 @@ export default function End({ result, onAgain, onSetup }) {
   const { done, completed, elapsedMs, stats, practice, seconds, label } = result
   const isFret = practice === 'fretboard'
 
+  const detail = [
+    stats.wrong > 0 && `오답 ${stats.wrong}`,
+    stats.timeout > 0 && `시간 초과 ${stats.timeout}`,
+    stats.skipped > 0 && `건너뜀 ${stats.skipped}`,
+    stats.hinted > 0 && `힌트 사용 ${stats.hinted}`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
   const items = [
     { value: done, label: '카드' },
     isFret
@@ -36,11 +45,7 @@ export default function End({ result, onAgain, onSetup }) {
         ))}
       </div>
 
-      {isFret && (stats.wrong > 0 || stats.timeout > 0 || stats.skipped > 0) && (
-        <p className="stat-detail">
-          오답 {stats.wrong} · 시간 초과 {stats.timeout} · 건너뜀 {stats.skipped}
-        </p>
-      )}
+      {isFret && detail && <p className="stat-detail">{detail}</p>}
 
       <button type="button" className="primary" onClick={onAgain}>
         <IconReplay /> 다시 하기

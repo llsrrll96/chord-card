@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import NoteGlyph from './NoteGlyph.jsx'
 import Fretboard from './Fretboard.jsx'
-import { IconPause, IconPlay, IconNext, IconStop, IconClose } from './Icons.jsx'
-import { fretsFor, isCorrect } from '../lib/fretboard.js'
+import { IconPause, IconPlay, IconNext, IconStop, IconClose, IconEye } from './Icons.jsx'
+import { fretsFor, isCorrect, prefersFlat } from '../lib/fretboard.js'
 
 // 피드백을 보여 준 뒤 다음 카드로 넘어가기까지의 시간(ms)
 const FEEDBACK_MS = { correct: 600, wrong: 1700, timeout: 1700 }
@@ -24,9 +24,10 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
   const [paused, setPaused] = useState(false)
   const [left, setLeft] = useState(seconds)
   const [feedback, setFeedback] = useState(null)
+  const [hint, setHint] = useState(false) // 지판 힌트(프렛별 음 이름) 보기
 
   const elapsedRef = useRef(0) // 현재 카드에서 흐른 시간(ms)
-  const statsRef = useRef({ correct: 0, wrong: 0, timeout: 0, skipped: 0 })
+  const statsRef = useRef({ correct: 0, wrong: 0, timeout: 0, skipped: 0, hinted: 0 })
   const startRef = useRef(performance.now())
   const pausedMsRef = useRef(0)
   const pauseStartRef = useRef(0)
@@ -83,10 +84,13 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
 
   const quit = useCallback(() => finish(idx, false), [finish, idx])
 
+  const toggleHint = useCallback(() => setHint((h) => !h), [])
+
   const tap = (fret) => {
     if (feedback || paused || finished) return
     const ok = isCorrect(card.note, card.string, fret)
     statsRef.current[ok ? 'correct' : 'wrong'] += 1
+    if (hint) statsRef.current.hinted += 1
     setFeedback({ type: ok ? 'correct' : 'wrong', fret })
   }
 
@@ -136,10 +140,11 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
         e.preventDefault()
         togglePause()
       } else if (e.key === 'Escape') quit()
+      else if (isFret && (e.key === 'h' || e.key === 'H')) toggleHint()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [skip, togglePause, quit])
+  }, [skip, togglePause, quit, toggleHint, isFret])
 
   if (finished) return null
 
@@ -200,6 +205,8 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
       answerFrets={answerFrets}
       disabled={paused || Boolean(feedback)}
       onTap={tap}
+      hint={hint}
+      preferFlat={prefersFlat(card.note)}
     />
   )
   const msg = (
@@ -222,6 +229,31 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
     <button type="button" className="btn-light" onClick={press(skip)}>
       <span>건너뛰기</span>
       <IconNext />
+    </button>
+  )
+  const hintIcon = (
+    <button
+      type="button"
+      className={`icon-btn ${hint ? 'on' : ''}`}
+      aria-label="힌트 보기"
+      aria-pressed={hint}
+      title="힌트: 각 프렛의 음 이름 (H)"
+      onClick={press(toggleHint)}
+    >
+      <IconEye />
+    </button>
+  )
+  const hintBtn = (
+    <button
+      type="button"
+      className={`btn-soft ${hint ? 'on' : ''}`}
+      aria-label="힌트 보기"
+      aria-pressed={hint}
+      title="각 프렛의 음 이름 (H)"
+      onClick={press(toggleHint)}
+    >
+      <IconEye />
+      <span>힌트</span>
     </button>
   )
   const closeBtn = (
@@ -247,6 +279,7 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
               </div>
             </div>
             <div className="fh-actions">
+              {hintBtn}
               {pauseBtn}
               {skipBtn}
               {closeBtn}
@@ -265,7 +298,10 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
         <div className="meta">
           <span className="mono strong">{counter}</span>
           <span className="pill">{card.string}번줄</span>
-          {closeBtn}
+          <div className="meta-actions">
+            {hintIcon}
+            {closeBtn}
+          </div>
         </div>
         {seconds > 0 ? bar : <div className="bar" />}
       </header>

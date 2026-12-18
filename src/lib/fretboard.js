@@ -47,3 +47,15 @@ export function buildFretDeck(pool, n, stringChoice, rng = Math.random) {
     string: strings[Math.floor(rng() * strings.length)],
   }))
 }
+
+// 힌트용: 해당 줄·프렛의 음 이름 (예: 6번줄 2프렛 → "F♯", preferFlat이면 "G♭")
+const NAMES_SHARP = ['C', `C${SHARP}`, 'D', `D${SHARP}`, 'E', 'F', `F${SHARP}`, 'G', `G${SHARP}`, 'A', `A${SHARP}`, 'B']
+const NAMES_FLAT = ['C', `D${FLAT}`, 'D', `E${FLAT}`, 'E', 'F', `G${FLAT}`, 'G', `A${FLAT}`, 'A', `B${FLAT}`, 'B']
+
+export function noteNameAt(stringNum, fret, preferFlat = false) {
+  const pc = (STRING_OPEN_PC[stringNum] + fret) % 12
+  return (preferFlat ? NAMES_FLAT : NAMES_SHARP)[pc]
+}
+
+// 문제로 나온 음이 ♭ 표기면 힌트도 ♭로 보여 준다 (B♭ 문제에 A♯이 뜨면 헷갈리므로)
+export const prefersFlat = (note) => note.slice(1) === FLAT

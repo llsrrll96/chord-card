@@ -1,4 +1,5 @@
-import { MAX_FRET } from '../lib/fretboard.js'
+import { MAX_FRET, noteNameAt } from '../lib/fretboard.js'
+import { splitNote } from '../lib/deck.js'
 
 const V_ORDER = [6, 5, 4, 3, 2, 1] // 세로: 왼쪽(낮은 E) → 오른쪽(높은 E)
 const H_ORDER = [1, 2, 3, 4, 5, 6] // 가로: 위(높은 E) → 아래(낮은 E), 연주자 시점
@@ -16,21 +17,33 @@ function Tap({ fret, state, disabled, onTap }) {
       disabled={disabled}
       aria-label={fret === 0 ? '개방현' : `${fret}프렛`}
       onClick={() => onTap(fret)}
-    />
+    >
+    </button>
   )
 }
 
 // activeString: 지금 누를 줄
 // feedback: null | { type: 'correct' | 'wrong' | 'timeout', fret?: number }
 // answerFrets: 정답 프렛 목록
-export default function Fretboard({ orientation, activeString, feedback, answerFrets, disabled, onTap }) {
+// hint: true면 각 프렛 위치에 음 이름을 보여 준다 (preferFlat: ♭ 표기로)
+export default function Fretboard({
+  orientation,
+  activeString,
+  feedback,
+  answerFrets,
+  disabled,
+  onTap,
+  hint = false,
+  preferFlat = false,
+}) {
   const stateOf = (fret) => {
     if (!feedback) return ''
     if (feedback.fret === fret) return feedback.type === 'correct' ? 'correct' : 'wrong'
     if (feedback.type !== 'correct' && answerFrets.includes(fret)) return 'reveal'
     return ''
   }
-  const props = { activeString, stateOf, disabled, onTap }
+  const labelOf = (fret) => (hint ? splitNote(noteNameAt(activeString, fret, preferFlat)) : null)
+  const props = { activeString, stateOf, labelOf, hint, disabled, onTap }
   return orientation === 'horizontal' ? <HorizontalNeck {...props} /> : <VerticalNeck {...props} />
 }
 
@@ -109,14 +122,30 @@ function Headstock({ activeString }) {
   )
 }
 
-function VerticalNeck({ activeString, stateOf, disabled, onTap }) {
+// 프렛 번호 밑에 표시되는 힌트(음 이름)
+function HintName({ label, fret }) {
+  if (!label) return null
+  return (
+    <span className="fb-hint" data-f={fret} data-hint={label.letter + label.accidental}>
+      {label.letter}
+      {label.accidental && <sup>{label.accidental}</sup>}
+    </span>
+  )
+}
+
+function VerticalNeck({ activeString, stateOf, labelOf, hint, disabled, onTap }) {
   const tap = (fret, s) =>
-    s === activeString && <Tap fret={fret} state={stateOf(fret)} disabled={disabled} onTap={onTap} />
+    s === activeString && (
+      <Tap fret={fret} state={stateOf(fret)} disabled={disabled} onTap={onTap} />
+    )
 
   return (
-    <div className="vn" role="group" aria-label={`${activeString}번줄 지판`}>
+    <div className={`vn ${hint ? 'hint-on' : ''}`} role="group" aria-label={`${activeString}번줄 지판`}>
       <div className="vn-row">
-        <span className="fb-label">0</span>
+        <span className="fb-label">
+          0
+          <HintName label={labelOf(0)} fret={0} />
+        </span>
         <div className="vn-head-box">
           <Headstock activeString={activeString} />
           <div className="vn-open">
@@ -146,7 +175,10 @@ function VerticalNeck({ activeString, stateOf, disabled, onTap }) {
         </div>
         {FRETS.map((f) => (
           <div key={f} className="vn-row vn-fret">
-            <span className="fb-label">{f}</span>
+            <span className="fb-label">
+              {f}
+              <HintName label={labelOf(f)} fret={f} />
+            </span>
             <div className="vn-wood">
               {SINGLE_DOTS.includes(f) && <span className="inlay single" />}
               {f === MAX_FRET && (
@@ -171,12 +203,14 @@ function VerticalNeck({ activeString, stateOf, disabled, onTap }) {
 
 /* ------------------------------ 가로 (넛이 왼쪽) ------------------------------ */
 
-function HorizontalNeck({ activeString, stateOf, disabled, onTap }) {
+function HorizontalNeck({ activeString, stateOf, labelOf, hint, disabled, onTap }) {
   const tap = (fret, s) =>
-    s === activeString && <Tap fret={fret} state={stateOf(fret)} disabled={disabled} onTap={onTap} />
+    s === activeString && (
+      <Tap fret={fret} state={stateOf(fret)} disabled={disabled} onTap={onTap} />
+    )
 
   return (
-    <div className="hn" role="group" aria-label={`${activeString}번줄 지판`}>
+    <div className={`hn ${hint ? 'hint-on' : ''}`} role="group" aria-label={`${activeString}번줄 지판`}>
       <div className="hn-main">
         <div className="hn-head">
           <div className="hn-pegs top">
@@ -236,11 +270,17 @@ function HorizontalNeck({ activeString, stateOf, disabled, onTap }) {
 
       <div className="hn-nums">
         <span />
-        <span>0</span>
+        <span>
+          0
+          <HintName label={labelOf(0)} fret={0} />
+        </span>
         <span />
         <div>
           {FRETS.map((f) => (
-            <span key={f}>{f}</span>
+            <span key={f}>
+              {f}
+              <HintName label={labelOf(f)} fret={f} />
+            </span>
           ))}
         </div>
       </div>
