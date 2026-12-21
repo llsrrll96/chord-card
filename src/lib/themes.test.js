@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   THEMES, DEFAULT_THEME, THEME_KEY, IMAGE_KEY, loadTheme, saveTheme, loadImage, saveImage, fitSize,
-  isFileTheme, themeImageCandidates, themeImageHint,
+  isFileTheme, imagesForTheme, themeImageHint, loadPick, savePick,
 } from './themes.js'
 
 const memStorage = (init = {}) => {
@@ -17,11 +17,30 @@ describe('테마', () => {
     expect(isFileTheme('ninja')).toBe(false)
   })
 
-  it('이미지 파일 후보 경로 (public/themes/)', () => {
-    expect(themeImageCandidates('naruto')).toEqual([
-      '/themes/naruto.jpg', '/themes/naruto.jpeg', '/themes/naruto.png', '/themes/naruto.webp',
+  it('public/themes 이미지 목록에서 테마별 이미지를 고른다 (폴더 / 파일 이름 접두사)', () => {
+    const manifest = [
+      'jjanggu/1000033331.jpeg', 'jjanggu/1000033333.jpeg', 'jjanggu/1000033332.jpeg',
+      'naruto.png', 'naruto2.jpg', 'naruto/a b.webp', 'other/x.jpg', 'unrelated.jpg',
+    ]
+    expect(imagesForTheme('jjanggu', manifest)).toEqual([
+      '/themes/jjanggu/1000033331.jpeg', '/themes/jjanggu/1000033332.jpeg', '/themes/jjanggu/1000033333.jpeg',
     ])
-    expect(themeImageHint('jjanggu')).toBe('public/themes/jjanggu.jpg')
+    expect(imagesForTheme('naruto', manifest)).toEqual([
+      '/themes/naruto.png', '/themes/naruto/a%20b.webp', '/themes/naruto2.jpg',
+    ])
+    expect(imagesForTheme('jjanggu', ['naruto.png'])).toEqual([])
+    expect(imagesForTheme('JJANGGU', ['Jjanggu/A.JPG'])).toEqual(['/themes/Jjanggu/A.JPG'])
+    expect(themeImageHint('jjanggu')).toContain('public/themes/jjanggu/')
+  })
+
+  it('고른 이미지를 기억하고, 목록에 없으면 첫 번째', () => {
+    const st = memStorage()
+    const urls = ['/themes/j/a.jpg', '/themes/j/b.jpg']
+    expect(loadPick('jjanggu', urls, st)).toBe('/themes/j/a.jpg')
+    savePick('jjanggu', '/themes/j/b.jpg', st)
+    expect(loadPick('jjanggu', urls, st)).toBe('/themes/j/b.jpg')
+    expect(loadPick('jjanggu', ['/themes/j/a.jpg'], st)).toBe('/themes/j/a.jpg')
+    expect(loadPick('jjanggu', [], st)).toBeNull()
   })
 
   it('파일 테마도 저장/불러오기 된다', () => {

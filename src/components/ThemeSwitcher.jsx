@@ -3,8 +3,12 @@ import { IconPalette, IconClose, IconCheck, IconUpload, IconImage } from './Icon
 import {
   THEMES,
   DEFAULT_THEME,
-  findThemeImage,
+  imagesForTheme,
   isFileTheme,
+  themeById,
+  loadPick,
+  loadThemeManifest,
+  savePick,
   themeImageHint,
   fileToDataUrl,
   loadImage,
@@ -19,26 +23,41 @@ export default function ThemeSwitcher({ hideTab = false }) {
   const [image, setImage] = useState(loadImage)
   const [open, setOpen] = useState(false)
   const [error, setError] = useState('')
-  const [found, setFound] = useState({}) // 파일 테마 id → 이미지 경로 | null(파일 없음) | 없음(확인 중)
+  const [manifest, setManifest] = useState(null) // public/themes 안 이미지 목록 (null = 확인 중)
+  const [picks, setPicks] = useState({}) // 파일 테마 id → 고른 이미지 경로
   const fileRef = useRef(null)
 
-  // public/themes/ 에 넣은 이미지가 있는지 확인
+  // public/themes/ 에 넣은 이미지 목록 확인
   useEffect(() => {
     let alive = true
-    THEMES.filter((t) => t.file).forEach(async (t) => {
-      const url = await findThemeImage(t.file)
-      if (alive) setFound((f) => ({ ...f, [t.id]: url }))
-    })
+    loadThemeManifest().then((list) => alive && setManifest(list))
     return () => {
       alive = false
     }
   }, [])
+
+  // 파일 테마별 이미지 목록과 고른 이미지 (이미지가 없으면 null)
+  const base = import.meta.env.BASE_URL
+  const urlsOf = (id) => {
+    const file = themeById(id)?.file
+    return file && manifest ? imagesForTheme(file, manifest, base) : undefined
+  }
+  const found = {}
+  THEMES.filter((t) => t.file).forEach((t) => {
+    const urls = urlsOf(t.id)
+    found[t.id] = urls === undefined ? undefined : urls.length ? (picks[t.id] && urls.includes(picks[t.id]) ? picks[t.id] : loadPick(t.id, urls)) : null
+  })
 
   // 고른 테마의 이미지 파일이 없으면 기본 테마 배경으로 보여 준다 (선택 자체는 유지)
   const shown = isFileTheme(theme) && found[theme] === null ? DEFAULT_THEME : theme
   const artOf = (id) => (isFileTheme(id) || id === 'custom' ? 'art-custom' : `art-${id}`)
   const bgOf = (id) => (isFileTheme(id) ? found[id] : id === 'custom' ? image : null)
   const styleOf = (id) => (bgOf(id) ? { '--custom-bg': `url("${bgOf(id)}")` } : undefined)
+  const pickImage = (id, url) => {
+    savePick(id, url)
+    setPicks((p) => ({ ...p, [id]: url }))
+  }
+  const currentUrls = isFileTheme(theme) ? urlsOf(theme) ?? [] : []
 
   useEffect(() => {
     document.documentElement.dataset.theme = shown
@@ -116,7 +135,7 @@ export default function ThemeSwitcher({ hideTab = false }) {
                     </span>
                     <span className="theme-meta">
                       <b>{t.name}</b>
-                      <span>{missing ? `${themeImageHint(t.file)} 에 이미지를 넣어 주세요` : t.desc}</span>
+                      <span>{missing ? themeImageHint(t.file) : urlsOf(t.id)?.length > 1 ? `${t.desc} · ${urlsOf(t.id).length}장` : t.desc}</span>
                     </span>
                     {theme === t.id && (
                       <span className="theme-check">
@@ -150,6 +169,25 @@ export default function ThemeSwitcher({ hideTab = false }) {
                 )}
               </button>
             </div>
+
+            {currentUrls.length > 1 && (
+              <div className="theme-picks" role="group" aria-label="배경 이미지 고르기">
+                <span className="theme-picks-title">{themeById(theme)?.name} 이미지 고르기</span>
+                <div className="theme-picks-row">
+                  {currentUrls.map((u, i) => (
+                    <button
+                      key={u}
+                      type="button"
+                      className={`theme-pick ${found[theme] === u ? 'on' : ''}`}
+                      style={{ backgroundImage: `url("${u}")` }}
+                      aria-label={`이미지 ${i + 1}`}
+                      aria-pressed={found[theme] === u}
+                      onClick={() => pickImage(theme, u)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="theme-actions">
               <button type="button" className="cs-btn soft" onClick={() => fileRef.current?.click()}>

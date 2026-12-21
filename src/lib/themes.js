@@ -8,12 +8,25 @@ export const THEMES = [
   { id: 'naruto', name: '나루토', desc: '내가 넣은 이미지', file: 'naruto' },
   { id: 'jjanggu', name: '짱구', desc: '내가 넣은 이미지', file: 'jjanggu' },
 ]
-export const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp']
 export const themeById = (id) => THEMES.find((t) => t.id === id)
 export const isFileTheme = (id) => Boolean(themeById(id)?.file)
-// public/themes/<file>.<ext> 후보 경로 (앞에서부터 찾는다)
-export const themeImageCandidates = (file, base = '/') => IMAGE_EXTS.map((ext) => `${base}themes/${file}.${ext}`)
-export const themeImageHint = (file) => `public/themes/${file}.jpg`
+export const themeImageHint = (file) => `public/themes/${file}/ 폴더에 이미지를 넣어 주세요`
+
+// manifest(public/themes 안 이미지 경로 목록)에서 테마 하나에 속한 이미지를 고른다.
+//  - public/themes/<file>/아무이름.jpg   (폴더, 여러 장 가능)
+//  - public/themes/<file>.jpg, <file>2.png …   (파일 이름이 <file> 로 시작)
+export function imagesForTheme(file, manifest, base = '/') {
+  const key = file.toLowerCase()
+  return manifest
+    .filter((path) => {
+      const parts = path.split('/')
+      if (parts.length > 1) return parts[0].toLowerCase() === key
+      return parts[0].toLowerCase().startsWith(key)
+    })
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+    .map((path) => `${base}themes/${path.split('/').map(encodeURIComponent).join('/')}`)
+}
+
 export const DEFAULT_THEME = 'winter' // 처음 열었을 때(저장된 선택이 없을 때)의 테마
 export const THEME_KEY = 'chord-card:theme'
 export const IMAGE_KEY = 'chord-card:theme-image'
@@ -79,19 +92,33 @@ export async function fileToDataUrl(file) {
   return canvas.toDataURL('image/jpeg', 0.8)
 }
 
-const probe = (url) =>
-  new Promise((resolve) => {
-    const img = new Image()
-    img.onload = () => resolve(true)
-    img.onerror = () => resolve(false)
-    img.src = url
-  })
-
-// 후보 중 실제로 불러지는 이미지 경로. 없으면 null
-// (없는 경로는 SPA 설정 때문에 index.html 이 오지만, 이미지로는 불러지지 않아 걸러진다)
-export async function findThemeImage(file) {
-  for (const url of themeImageCandidates(file, import.meta.env?.BASE_URL ?? '/')) {
-    if (await probe(url)) return url
+// 이미지 목록 불러오기. 실패하면 빈 목록 (SPA 설정 때문에 없는 경로는 html 이 와서 JSON 해석에 실패한다)
+export async function loadThemeManifest() {
+  const base = import.meta.env?.BASE_URL ?? '/'
+  try {
+    const res = await fetch(`${base}themes/index.json`, { cache: 'no-store' })
+    const list = await res.json()
+    return Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []
+  } catch {
+    return []
   }
-  return null
+}
+
+// 테마별로 고른 이미지 기억
+export const PICK_KEY = (id) => `chord-card:theme-pick:${id}`
+export function loadPick(id, urls, storage = globalThis.localStorage) {
+  try {
+    const saved = storage.getItem(PICK_KEY(id))
+    if (saved && urls.includes(saved)) return saved
+  } catch {
+    /* 무시 */
+  }
+  return urls[0] ?? null
+}
+export function savePick(id, url, storage = globalThis.localStorage) {
+  try {
+    storage.setItem(PICK_KEY(id), url)
+  } catch {
+    /* 무시 */
+  }
 }

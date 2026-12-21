@@ -169,3 +169,14 @@ html[data-theme='winter'] .cs-card,
 html[data-theme='winter'] .cs-metric,
 html[data-theme='winter'] .cs-dia-card,
 html[data-theme='winter'] .cs-missed-item { border-color: rgba(190, 225, 255, 0.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+
+/* 내가 넣은 이미지가 여러 장일 때 고르는 썸네일 */
+.theme-picks { display: flex; flex-direction: column; gap: 8px; }
+.theme-picks-title { font-size: 12px; font-weight: 700; color: var(--secondary); }
+.theme-picks-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.theme-pick { width: 52px; height: 52px; border-radius: 12px; border: 2px solid var(--outline-variant); background-size: cover; background-position: center; }
+.theme-pick.on { border-color: var(--secondary); box-shadow: 0 0 0 2px rgba(76, 215, 246, 0.3); }
+/* 넓은 화면에서는 세로 사진이 확대되지 않게 무늬처럼 반복한다 */
+@media (min-width: 700px) {
+  .bg-layer.art-custom { background-size: 460px auto; background-repeat: repeat; }
+}
