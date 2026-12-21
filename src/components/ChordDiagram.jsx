@@ -39,6 +39,7 @@ export default function ChordDiagram({ chord, size = 'lg', label }) {
           </text>
         ) : f === 0 ? (
           <circle
+            className="dia-open"
             key={`o${i}`}
             cx={g.sx[i]}
             cy={lg ? 18 : 8.5}
@@ -52,6 +53,7 @@ export default function ChordDiagram({ chord, size = 'lg', label }) {
 
       {/* 넛 */}
       <rect
+        className="dia-nut"
         x={g.left}
         y={g.top - (lg ? 7 : 2)}
         width={g.right - g.left}
@@ -65,7 +67,7 @@ export default function ChordDiagram({ chord, size = 'lg', label }) {
         const y = g.top + r * g.fh
         return (
           <g key={`f${r}`}>
-            <line x1={g.sx[0]} y1={y} x2={g.sx[5]} y2={y} stroke={FRET_LINE} strokeWidth={lg ? 2 : 1.2} />
+            <line className="dia-fretline" x1={g.sx[0]} y1={y} x2={g.sx[5]} y2={y} stroke={FRET_LINE} strokeWidth={lg ? 2 : 1.2} />
             <text
               x={lg ? 20 : 10}
               y={y - g.fh / 2 + (lg ? 5 : 3)}

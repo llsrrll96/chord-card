@@ -180,3 +180,72 @@ html[data-theme='winter'] .cs-missed-item { border-color: rgba(190, 225, 255, 0.
 @media (min-width: 700px) {
   .bg-layer.art-custom { background-size: 460px auto; background-repeat: repeat; }
 }
+
+/* ===== 이미지·일러스트 테마의 UI 다듬기: 칙칙한 검은 상자 → 배경이 비치는 유리 패널 ===== */
+.chord-dia .dia-nut { fill: var(--dia-ink, #F5F3FA); }
+.chord-dia .dia-open { stroke: var(--dia-ink, #F5F3FA); }
+.chord-dia.mini .dia-open { stroke: var(--dia-open-mini, #C9C5D6); }
+.chord-dia .dia-fretline { stroke: var(--dia-fret, #363345); }
+
+/* 공통(어두운 유리): 닌자 마을 · 크레용 낙서 · 나루토 · 내 이미지 */
+html[data-theme='ninja'],
+html[data-theme='crayon'],
+html[data-theme='naruto'],
+html[data-theme='custom'] {
+  --low: rgba(16, 15, 26, 0.58);
+  --container: rgba(26, 25, 38, 0.62);
+  --high: rgba(40, 38, 56, 0.68);
+  --highest: rgba(56, 52, 76, 0.74);
+  --outline-variant: rgba(255, 255, 255, 0.2);
+  --sheet-bg: #1c1b25;
+}
+html[data-theme='naruto'] {
+  --purple: #ff7a1a; --cyan: #ffc15e; --pink: #ff5d3a;
+  --primary: #ffcf8a; --secondary: #ffb35c; --on-secondary: #2a1300; --tertiary: #ff9d7a;
+}
+html[data-theme='ninja'] { --purple: #ff8a3d; --cyan: #ffc46b; --pink: #ff5f6d; --secondary: #ffb870; --on-secondary: #2a1300; --primary: #ffd9a8; }
+
+/* 짱구: 밝고 말랑한 캔디 파스텔 — 흰 유리 패널 + 진한 자두색 글씨 + 분홍·노랑 포인트 */
+html[data-theme='jjanggu'] {
+  --bg: #fff3ea; --surface-dim: #f7e6da;
+  --lowest: #3a2238;                       /* 그라데이션 버튼 위 글자색 */
+  --low: rgba(255, 255, 255, 0.66);
+  --container: rgba(255, 255, 255, 0.72);
+  --high: rgba(255, 240, 246, 0.85);
+  --highest: rgba(255, 255, 255, 0.95);
+  --on-surface: #3a2238; --on-variant: #6a4a68; --outline: #9b7f98;
+  --outline-variant: rgba(255, 255, 255, 0.9);
+  --purple: #ff8fab; --cyan: #ffd166; --pink: #ff6b6b;
+  --primary: #ffb703; --secondary: #e8457c; --on-secondary: #ffffff; --tertiary: #e8457c;
+  --error: #d6334a; --error-container: #ffd9de;
+  --sheet-bg: #fff6ef;
+  --dia-ink: #3a2238; --dia-open-mini: #6a4a68; --dia-fret: rgba(90, 55, 90, 0.28);
+  color-scheme: light;
+}
+html[data-theme='jjanggu'] .bg-layer::after { background: linear-gradient(180deg, rgba(255, 246, 238, 0.6), rgba(255, 246, 238, 0.74)); }
+html[data-theme='jjanggu'] body { color: var(--on-surface); }
+html[data-theme='jjanggu'] .cs-opt.wrong,
+html[data-theme='jjanggu'] .cs-dopt.wrong .cs-dopt-name { color: #8a1c2b; }
+html[data-theme='jjanggu'] .cs-dopt.wrong { background: rgba(255, 217, 222, 0.9); }
+html[data-theme='jjanggu'] .cs-dopt.right { background: rgba(255, 244, 200, 0.95); border-color: var(--secondary); }
+html[data-theme='jjanggu'] .cs-known { background: rgba(232, 69, 124, 0.15); }
+html[data-theme='jjanggu'] .cs-dots i { background: rgba(120, 80, 110, 0.22); }
+html[data-theme='jjanggu'] .cs-pop b { color: #f59e0b; }
+html[data-theme='jjanggu'] .theme-tab { background: rgba(255, 255, 255, 0.85); color: var(--secondary); }
+html[data-theme='jjanggu'] .btn-light { background: var(--on-surface); color: #fff; }
+
+/* 유리 패널 공통: 배경이 비치고 살짝 흐려지며, 위쪽에 얇은 하이라이트 */
+html:not([data-theme='default']):not([data-theme='winter']) :is(.panel, .cs-card, .cs-dia-card, .cs-metric, .cs-missed-item, .cs-tip, .cs-legend-chip, .cs-opt, .cs-dopt, .cs-chip, .cs-chipbtn, .cs-modeseg, .tabs, .cs-check, .dock, .option, .seg button, .stepper, .icon-btn, .btn-soft, .ghost, .cs-btn.soft, .cs-pill, .theme-tab) {
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+}
+html:not([data-theme='default']):not([data-theme='winter']) :is(.panel, .cs-card, .cs-dia-card, .cs-metric, .cs-missed-item) {
+  box-shadow: 0 8px 28px rgba(10, 8, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+html[data-theme='jjanggu'] :is(.panel, .cs-card, .cs-dia-card, .cs-metric, .cs-missed-item) { box-shadow: 0 10px 26px rgba(214, 90, 130, 0.22), inset 0 1px 0 #fff; border-width: 2px; }
+/* 시트·선택창은 불투명하게 (뒤 내용과 겹쳐 보이지 않게) */
+.theme-drawer, .cs-sheet { background: var(--sheet-bg, var(--container)); }
+/* 카드가 살짝 떠오르는 느낌 */
+html:not([data-theme='default']) .cs-card, html:not([data-theme='default']) .cs-dopt { transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s; }
+html:not([data-theme='default']) .cs-card:hover { transform: translateY(-3px); }
+html[data-theme='jjanggu'] :is(.cs-summary, .cs-notes, .cs-pop, .cs-sub, .cs-label, .setup-head p, .theme-note) { text-shadow: 0 0 6px rgba(255, 246, 238, 0.9); }
