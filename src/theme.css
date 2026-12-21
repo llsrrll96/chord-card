@@ -28,7 +28,9 @@ html:not([data-theme='default']) body { background-image: none; }
 /* 글자·운지표가 잘 보이도록 가운데를 어둡게 눌러 준다 */
 .bg-layer::after { content: ''; position: absolute; inset: 0;
   background: radial-gradient(ellipse 70% 80% at 50% 42%, rgba(11, 10, 16, 0.8) 0%, rgba(11, 10, 16, 0.5) 55%, rgba(11, 10, 16, 0.12) 100%); }
-html[data-theme='custom'] .bg-layer::after { background: linear-gradient(180deg, rgba(11, 10, 16, 0.55), rgba(11, 10, 16, 0.75)); }
+html[data-theme='custom'] .bg-layer::after,
+html[data-theme='naruto'] .bg-layer::after,
+html[data-theme='jjanggu'] .bg-layer::after { background: linear-gradient(180deg, rgba(11, 10, 16, 0.55), rgba(11, 10, 16, 0.75)); }
 /* 닌자 마을: 나뭇잎이 천천히 흘러간다 */
 html[data-theme='ninja'] .bg-layer::before { content: ''; position: absolute; inset: 0; z-index: 1;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cpath transform='translate(60 60) rotate(20) scale(1)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23ff9a3c' opacity='.55'/%3E%3Cpath transform='translate(300 40) rotate(-40) scale(0.8)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23ffb866' opacity='.55'/%3E%3Cpath transform='translate(430 220) rotate(60) scale(1.1)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23e8743b' opacity='.55'/%3E%3Cpath transform='translate(140 300) rotate(-10) scale(0.9)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23ffb866' opacity='.55'/%3E%3Cpath transform='translate(330 430) rotate(35) scale(1)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23ff9a3c' opacity='.55'/%3E%3Cpath transform='translate(40 470) rotate(-60) scale(0.7)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23e8743b' opacity='.55'/%3E%3C/svg%3E") 0 0 / 520px 520px repeat; animation: leaf-drift 70s linear infinite; }
@@ -63,3 +65,107 @@ html[data-theme='ninja'] .bg-layer::before { content: ''; position: absolute; in
 .theme-actions .cs-btn { flex: 1; min-height: 40px; font-size: 13px; }
 .theme-note { font-size: 12px; color: var(--outline); line-height: 1.5; }
 .theme-error { font-size: 12px; color: var(--error); }
+.theme-card.missing { opacity: 0.6; cursor: not-allowed; }
+.theme-card.missing .theme-meta span { color: var(--tertiary); }
+
+
+/* ===== 겨울 테마: 눈 내리는 밤 + 얼음처럼 반짝이는 버튼 ===== */
+.art-winter {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='700'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='40' cy='30' r='1.6' opacity='0.9'/%3E%3Ccircle cx='120' cy='90' r='1' opacity='0.7'/%3E%3Ccircle cx='210' cy='40' r='1.3' opacity='0.8'/%3E%3Ccircle cx='300' cy='120' r='1' opacity='0.6'/%3E%3Ccircle cx='380' cy='28' r='1.8' opacity='0.9'/%3E%3Ccircle cx='470' cy='80' r='1' opacity='0.7'/%3E%3Ccircle cx='560' cy='150' r='1.4' opacity='0.8'/%3E%3Ccircle cx='80' cy='170' r='1' opacity='0.5'/%3E%3Ccircle cx='260' cy='200' r='1.2' opacity='0.6'/%3E%3Ccircle cx='430' cy='190' r='1' opacity='0.5'/%3E%3Ccircle cx='520' cy='30' r='1.2' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 230 Q160 150 320 215 T640 190 T960 225 T1200 180 V400 H0Z' fill='%235d86b3'/%3E%3Cpath d='M0 290 Q220 215 420 280 T800 255 T1200 285 V400 H0Z' fill='%23a6c4e2'/%3E%3Cpath d='M0 345 Q260 300 520 335 T1200 325 V400 H0Z' fill='%23e6f2ff'/%3E%3Cg transform='translate(90 330) scale(1.1)'%3E%3Cpath d='M0 -60 L16 -30 H8 L22 -6 H10 L26 22 H-26 L-10 -6 H-22 L-8 -30 H-16 Z' fill='%230c2438'/%3E%3Cpath d='M0 -60 L9 -42 Q0 -38 -9 -42 Z M-8 -30 Q0 -25 8 -30 L12 -22 Q0 -17 -12 -22Z' fill='%23e9f6ff' opacity='.85'/%3E%3Crect x='-3' y='22' width='6' height='10' fill='%230c2438'/%3E%3C/g%3E%3Cg transform='translate(150 345) scale(0.8)'%3E%3Cpath d='M0 -60 L16 -30 H8 L22 -6 H10 L26 22 H-26 L-10 -6 H-22 L-8 -30 H-16 Z' fill='%230c2438'/%3E%3Cpath d='M0 -60 L9 -42 Q0 -38 -9 -42 Z M-8 -30 Q0 -25 8 -30 L12 -22 Q0 -17 -12 -22Z' fill='%23e9f6ff' opacity='.85'/%3E%3Crect x='-3' y='22' width='6' height='10' fill='%230c2438'/%3E%3C/g%3E%3Cg transform='translate(1040 325) scale(1.2)'%3E%3Cpath d='M0 -60 L16 -30 H8 L22 -6 H10 L26 22 H-26 L-10 -6 H-22 L-8 -30 H-16 Z' fill='%230c2438'/%3E%3Cpath d='M0 -60 L9 -42 Q0 -38 -9 -42 Z M-8 -30 Q0 -25 8 -30 L12 -22 Q0 -17 -12 -22Z' fill='%23e9f6ff' opacity='.85'/%3E%3Crect x='-3' y='22' width='6' height='10' fill='%230c2438'/%3E%3C/g%3E%3Cg transform='translate(1110 340) scale(0.85)'%3E%3Cpath d='M0 -60 L16 -30 H8 L22 -6 H10 L26 22 H-26 L-10 -6 H-22 L-8 -30 H-16 Z' fill='%230c2438'/%3E%3Cpath d='M0 -60 L9 -42 Q0 -38 -9 -42 Z M-8 -30 Q0 -25 8 -30 L12 -22 Q0 -17 -12 -22Z' fill='%23e9f6ff' opacity='.85'/%3E%3Crect x='-3' y='22' width='6' height='10' fill='%230c2438'/%3E%3C/g%3E%3Cg transform='translate(640 350) scale(0.7)'%3E%3Cpath d='M0 -60 L16 -30 H8 L22 -6 H10 L26 22 H-26 L-10 -6 H-22 L-8 -30 H-16 Z' fill='%230c2438'/%3E%3Cpath d='M0 -60 L9 -42 Q0 -38 -9 -42 Z M-8 -30 Q0 -25 8 -30 L12 -22 Q0 -17 -12 -22Z' fill='%23e9f6ff' opacity='.85'/%3E%3Crect x='-3' y='22' width='6' height='10' fill='%230c2438'/%3E%3C/g%3E%3Cg transform='translate(700 355) scale(0.9)'%3E%3Cpath d='M0 -60 L16 -30 H8 L22 -6 H10 L26 22 H-26 L-10 -6 H-22 L-8 -30 H-16 Z' fill='%230c2438'/%3E%3Cpath d='M0 -60 L9 -42 Q0 -38 -9 -42 Z M-8 -30 Q0 -25 8 -30 L12 -22 Q0 -17 -12 -22Z' fill='%23e9f6ff' opacity='.85'/%3E%3Crect x='-3' y='22' width='6' height='10' fill='%230c2438'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 78% 20%, #ffffff 0 2.2%, #dff1ff 3%, rgba(190, 225, 255, 0.35) 8%, transparent 20%),
+    linear-gradient(180deg, #08122b 0%, #14305a 45%, #3d6a9c 80%, #8fb7de 100%);
+  background-repeat: repeat-x, no-repeat, no-repeat, no-repeat;
+  background-size: 600px 700px, 100% 40%, 100% 100%, 100% 100%;
+  background-position: top left, bottom, center, center;
+}
+/* 눈이 천천히 내린다 */
+html[data-theme='winter'] .bg-layer::before { content: ''; position: absolute; inset: 0; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='30' r='2.2' opacity='0.9'/%3E%3Ccircle cx='90' cy='120' r='1.4' opacity='0.7'/%3E%3Ccircle cx='170' cy='60' r='2.6' opacity='0.95'/%3E%3Ccircle cx='250' cy='200' r='1.8' opacity='0.8'/%3E%3Ccircle cx='60' cy='240' r='2' opacity='0.85'/%3E%3Ccircle cx='200' cy='270' r='1.2' opacity='0.6'/%3E%3Ccircle cx='140' cy='170' r='1.6' opacity='0.7'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='30' cy='50' r='1.2' opacity='0.6'/%3E%3Ccircle cx='120' cy='20' r='1.5' opacity='0.7'/%3E%3Ccircle cx='170' cy='130' r='1' opacity='0.5'/%3E%3Ccircle cx='70' cy='160' r='1.3' opacity='0.65'/%3E%3Ccircle cx='150' cy='190' r='1.1' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='50' cy='80' r='3.2' opacity='0.95'/%3E%3Ccircle cx='300' cy='40' r='3.6' opacity='0.9'/%3E%3Ccircle cx='220' cy='230' r='3' opacity='0.85'/%3E%3Ccircle cx='100' cy='330' r='3.4' opacity='0.9'/%3E%3Ccircle cx='350' cy='300' r='2.8' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 300px 300px, 200px 200px, 400px 400px;
+  animation: snow-fall 22s linear infinite; }
+@keyframes snow-fall { to { background-position: 30px 300px, -20px 200px, 60px 400px; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme='winter'] .bg-layer::before { animation: none; } }
+
+/* 색 전체를 얼음빛으로: 보라·청록·분홍 그라데이션이 하늘색→흰색으로 바뀐다 */
+html[data-theme='winter'] {
+  --purple: #5b9cf0;
+  --cyan: #8fd3ff;
+  --pink: #e6f6ff;
+  --primary: #cfe6ff;
+  --secondary: #9fdcff;
+  --on-secondary: #06203a;
+  --tertiary: #d6ecff;
+  --outline-variant: #3b5878;
+}
+
+/* 눈 쌓인 버튼: 주요 버튼 위에 눈이 소복이 쌓여 있다 */
+html[data-theme='winter'] .primary,
+html[data-theme='winter'] .cs-btn.grad {
+  position: relative; overflow: visible; color: #06203a;
+  background: linear-gradient(135deg, #bfe4ff 0%, #8fcaf6 48%, #eaf7ff 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 0 rgba(60, 120, 190, 0.25), 0 0 20px rgba(140, 205, 255, 0.35);
+}
+html[data-theme='winter'] .primary::before,
+html[data-theme='winter'] .cs-btn.grad::before {
+  content: ''; position: absolute; left: 18px; right: 18px; top: -7px; height: 11px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 16px 8px at 8% 100%, #fff 96%, transparent),
+    radial-gradient(ellipse 26px 11px at 30% 100%, #fff 96%, transparent),
+    radial-gradient(ellipse 18px 8px at 55% 100%, #fff 96%, transparent),
+    radial-gradient(ellipse 24px 10px at 78% 100%, #fff 96%, transparent),
+    radial-gradient(ellipse 12px 6px at 96% 100%, #fff 96%, transparent);
+  filter: drop-shadow(0 1px 1px rgba(20, 60, 110, 0.35));
+}
+html[data-theme='winter'] .dock-btn.main { color: #06203a; background: linear-gradient(135deg, #bfe4ff, #eaf7ff); box-shadow: 0 0 18px rgba(140, 205, 255, 0.45); }
+
+/* 서리 낀 유리 버튼: 보조 버튼·칩·보기 버튼 */
+html[data-theme='winter'] .ghost,
+html[data-theme='winter'] .btn-soft,
+html[data-theme='winter'] .btn-light,
+html[data-theme='winter'] .icon-btn,
+html[data-theme='winter'] .dock-btn:not(.main),
+html[data-theme='winter'] .stepper button,
+html[data-theme='winter'] .cs-btn.soft,
+html[data-theme='winter'] .cs-chip,
+html[data-theme='winter'] .cs-chipbtn,
+html[data-theme='winter'] .cs-pill,
+html[data-theme='winter'] .cs-opt,
+html[data-theme='winter'] .cs-dopt,
+html[data-theme='winter'] .cs-modeseg,
+html[data-theme='winter'] .tabs {
+  background: rgba(190, 225, 255, 0.1);
+  border-color: rgba(190, 225, 255, 0.38);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 10px rgba(5, 20, 45, 0.25);
+}
+html[data-theme='winter'] .ghost:hover,
+html[data-theme='winter'] .btn-soft:hover,
+html[data-theme='winter'] .icon-btn:hover,
+html[data-theme='winter'] .cs-btn.soft:hover:not(:disabled),
+html[data-theme='winter'] .cs-chip:hover,
+html[data-theme='winter'] .cs-opt:not(:disabled):hover,
+html[data-theme='winter'] .cs-dopt:not(:disabled):hover {
+  background: rgba(200, 232, 255, 0.2); border-color: rgba(220, 240, 255, 0.8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 14px rgba(150, 210, 255, 0.35);
+}
+
+/* 선택된 상태: 얼음빛 그라데이션 + 어두운 글자 */
+html[data-theme='winter'] .tabs button.on,
+html[data-theme='winter'] .seg button.on,
+html[data-theme='winter'] .cs-chip.on,
+html[data-theme='winter'] .cs-modeseg button.on {
+  color: #06203a; border-color: rgba(230, 246, 255, 0.9);
+  background: linear-gradient(135deg, #bfe4ff, #eaf7ff);
+  box-shadow: 0 0 14px rgba(150, 210, 255, 0.4);
+}
+html[data-theme='winter'] .cs-modeseg button.on { box-shadow: 0 0 14px rgba(150, 210, 255, 0.4); }
+html[data-theme='winter'] .option.on { border-color: rgba(230, 246, 255, 0.9); background: rgba(190, 225, 255, 0.16); box-shadow: 0 0 16px rgba(150, 210, 255, 0.3); }
+html[data-theme='winter'] .btn-soft.on,
+html[data-theme='winter'] .icon-btn.on { color: #06203a; background: linear-gradient(135deg, #bfe4ff, #eaf7ff); border-color: #eaf7ff; }
+
+/* 카드 테두리에 서리 */
+html[data-theme='winter'] .cs-card,
+html[data-theme='winter'] .cs-metric,
+html[data-theme='winter'] .cs-dia-card,
+html[data-theme='winter'] .cs-missed-item { border-color: rgba(190, 225, 255, 0.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }

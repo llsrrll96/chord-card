@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { IconPalette, IconClose, IconCheck, IconUpload, IconImage } from './Icons.jsx'
 import {
   THEMES,
+  findThemeImage,
+  isFileTheme,
+  themeImageHint,
   fileToDataUrl,
   loadImage,
   loadTheme,
@@ -15,11 +18,30 @@ export default function ThemeSwitcher({ hideTab = false }) {
   const [image, setImage] = useState(loadImage)
   const [open, setOpen] = useState(false)
   const [error, setError] = useState('')
+  const [found, setFound] = useState({}) // 파일 테마 id → 이미지 경로 | null(파일 없음) | 없음(확인 중)
   const fileRef = useRef(null)
 
+  // public/themes/ 에 넣은 이미지가 있는지 확인
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-  }, [theme])
+    let alive = true
+    THEMES.filter((t) => t.file).forEach(async (t) => {
+      const url = await findThemeImage(t.file)
+      if (alive) setFound((f) => ({ ...f, [t.id]: url }))
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  // 고른 테마의 이미지 파일이 없으면 기본 배경으로 보여 준다 (선택 자체는 유지)
+  const shown = isFileTheme(theme) && found[theme] === null ? 'default' : theme
+  const artOf = (id) => (isFileTheme(id) || id === 'custom' ? 'art-custom' : `art-${id}`)
+  const bgOf = (id) => (isFileTheme(id) ? found[id] : id === 'custom' ? image : null)
+  const styleOf = (id) => (bgOf(id) ? { '--custom-bg': `url("${bgOf(id)}")` } : undefined)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = shown
+  }, [shown])
 
   const choose = (id) => {
     setTheme(id)
@@ -48,11 +70,11 @@ export default function ThemeSwitcher({ hideTab = false }) {
     setError('')
   }
 
-  const customStyle = image ? { '--custom-bg': `url("${image}")` } : undefined
+  const customStyle = styleOf('custom')
 
   return (
     <>
-      <div className={`bg-layer art-${theme}`} style={customStyle} aria-hidden="true" />
+      <div className={`bg-layer ${artOf(shown)}`} style={styleOf(shown)} aria-hidden="true" />
       {!hideTab && (
         <button type="button" className="theme-tab" aria-label="배경 테마 바꾸기" onClick={() => setOpen(true)}>
           <IconPalette />
@@ -73,26 +95,36 @@ export default function ThemeSwitcher({ hideTab = false }) {
             </div>
 
             <div className="theme-list">
-              {THEMES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className={`theme-card ${theme === t.id ? 'on' : ''}`}
-                  aria-pressed={theme === t.id}
-                  onClick={() => choose(t.id)}
-                >
-                  <span className={`theme-thumb art-${t.id}`} />
-                  <span className="theme-meta">
-                    <b>{t.name}</b>
-                    <span>{t.desc}</span>
-                  </span>
-                  {theme === t.id && (
-                    <span className="theme-check">
-                      <IconCheck />
+              {THEMES.map((t) => {
+                const missing = t.file && found[t.id] === null
+                const loading = t.file && found[t.id] === undefined
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`theme-card ${theme === t.id ? 'on' : ''} ${missing ? 'missing' : ''}`}
+                    aria-pressed={theme === t.id}
+                    disabled={missing}
+                    onClick={() => choose(t.id)}
+                  >
+                    <span
+                      className={`theme-thumb ${missing || loading ? 'empty' : artOf(t.id)}`}
+                      style={styleOf(t.id)}
+                    >
+                      {(missing || loading) && <IconImage />}
                     </span>
-                  )}
-                </button>
-              ))}
+                    <span className="theme-meta">
+                      <b>{t.name}</b>
+                      <span>{missing ? `${themeImageHint(t.file)} 에 이미지를 넣어 주세요` : t.desc}</span>
+                    </span>
+                    {theme === t.id && (
+                      <span className="theme-check">
+                        <IconCheck />
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
 
               <button
                 type="button"

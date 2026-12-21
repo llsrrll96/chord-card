@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { THEMES, THEME_KEY, IMAGE_KEY, loadTheme, saveTheme, loadImage, saveImage, fitSize } from './themes.js'
+import {
+  THEMES, THEME_KEY, IMAGE_KEY, loadTheme, saveTheme, loadImage, saveImage, fitSize,
+  isFileTheme, themeImageCandidates, themeImageHint,
+} from './themes.js'
 
 const memStorage = (init = {}) => {
   const s = { ...init }
@@ -7,8 +10,24 @@ const memStorage = (init = {}) => {
 }
 
 describe('테마', () => {
-  it('기본 + 오리지널 2개, id 가 겹치지 않는다', () => {
-    expect(THEMES.map((t) => t.id)).toEqual(['default', 'ninja', 'crayon'])
+  it('기본 + 오리지널 3개(닌자 마을·크레용 낙서·겨울) + 내가 넣는 이미지 테마 2개', () => {
+    expect(THEMES.map((t) => t.id)).toEqual(['default', 'ninja', 'crayon', 'winter', 'naruto', 'jjanggu'])
+    expect(THEMES.filter((t) => t.file).map((t) => t.file)).toEqual(['naruto', 'jjanggu'])
+    expect(isFileTheme('naruto')).toBe(true)
+    expect(isFileTheme('ninja')).toBe(false)
+  })
+
+  it('이미지 파일 후보 경로 (public/themes/)', () => {
+    expect(themeImageCandidates('naruto')).toEqual([
+      '/themes/naruto.jpg', '/themes/naruto.jpeg', '/themes/naruto.png', '/themes/naruto.webp',
+    ])
+    expect(themeImageHint('jjanggu')).toBe('public/themes/jjanggu.jpg')
+  })
+
+  it('파일 테마도 저장/불러오기 된다', () => {
+    const st = memStorage()
+    saveTheme('jjanggu', st)
+    expect(loadTheme(st)).toBe('jjanggu')
   })
 
   it('저장된 값이 없거나 이상하면 기본', () => {

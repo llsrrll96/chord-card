@@ -3,7 +3,17 @@ export const THEMES = [
   { id: 'default', name: '기본', desc: '보라·청록 오로라가 있는 어두운 배경' },
   { id: 'ninja', name: '닌자 마을', desc: '지붕 너머로 해가 지는 노을, 흩날리는 나뭇잎' },
   { id: 'crayon', name: '크레용 낙서', desc: '밤색 도화지에 크레용으로 끄적인 별·하트·구름' },
+  { id: 'winter', name: '겨울', desc: '눈 내리는 밤, 눈 쌓인 얼음빛 버튼' },
+  // 아래 둘은 사용자가 public/themes/ 폴더에 직접 넣은 이미지를 배경으로 쓴다 (file = 파일 이름, 확장자 제외)
+  { id: 'naruto', name: '나루토', desc: '내가 넣은 이미지', file: 'naruto' },
+  { id: 'jjanggu', name: '짱구', desc: '내가 넣은 이미지', file: 'jjanggu' },
 ]
+export const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp']
+export const themeById = (id) => THEMES.find((t) => t.id === id)
+export const isFileTheme = (id) => Boolean(themeById(id)?.file)
+// public/themes/<file>.<ext> 후보 경로 (앞에서부터 찾는다)
+export const themeImageCandidates = (file, base = '/') => IMAGE_EXTS.map((ext) => `${base}themes/${file}.${ext}`)
+export const themeImageHint = (file) => `public/themes/${file}.jpg`
 export const THEME_KEY = 'chord-card:theme'
 export const IMAGE_KEY = 'chord-card:theme-image'
 export const MAX_IMAGE_SIDE = 1280
@@ -66,4 +76,21 @@ export async function fileToDataUrl(file) {
   canvas.getContext('2d').drawImage(bmp, 0, 0, width, height)
   bmp.close?.()
   return canvas.toDataURL('image/jpeg', 0.8)
+}
+
+const probe = (url) =>
+  new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => resolve(true)
+    img.onerror = () => resolve(false)
+    img.src = url
+  })
+
+// 후보 중 실제로 불러지는 이미지 경로. 없으면 null
+// (없는 경로는 SPA 설정 때문에 index.html 이 오지만, 이미지로는 불러지지 않아 걸러진다)
+export async function findThemeImage(file) {
+  for (const url of themeImageCandidates(file, import.meta.env?.BASE_URL ?? '/')) {
+    if (await probe(url)) return url
+  }
+  return null
 }
