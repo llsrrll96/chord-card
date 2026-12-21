@@ -1,18 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ChordDiagram from './ChordDiagram.jsx'
 import { IconClose, IconCheckCircle, IconCancel, IconArrowRight } from './Icons.jsx'
+import { CHORDS, notesLabel } from '../lib/chords.js'
 
 export const QUIZ_SECONDS = 10
 const pad = (n) => String(n).padStart(2, '0')
 
 // questions: [{ chord, options, answer }]
-export default function ChordQuiz({ questions, seconds = QUIZ_SECONDS, onAnswer, onFinish, onClose }) {
+// mode: 'name' 운지표 → 이름 고르기 / 'diagram' 이름 → 운지표 고르기
+export default function ChordQuiz({ questions, mode = 'name', seconds = QUIZ_SECONDS, onAnswer, onFinish, onClose }) {
   const [idx, setIdx] = useState(0)
   const [picked, setPicked] = useState(null) // null | 선택한 이름 | '' (시간 초과)
   const [elapsed, setElapsed] = useState(0)
   const results = useRef([])
   const startedAt = useRef(Date.now())
   const answered = picked !== null
+  const byDiagram = mode === 'diagram'
   const q = questions[idx]
 
   const answer = useCallback(
@@ -84,24 +87,59 @@ export default function ChordQuiz({ questions, seconds = QUIZ_SECONDS, onAnswer,
       </header>
 
       <main className="cs-quizmain">
-        {answered && (
-          <div className="cs-reveal">
-            <span className="cs-reveal-label">{picked === '' ? '시간 초과 · 정답 코드' : '정답 코드'}</span>
-            <h1 className="cs-name" data-testid="reveal">
+        {byDiagram ? (
+          <div className="cs-ask-name">
+            <span className="cs-reveal-label">{answered && picked === '' ? '시간 초과' : '이 코드의 운지표는?'}</span>
+            <h1 className="cs-name" data-testid="ask-name">
               {q.answer}
             </h1>
+            <p className="cs-notes">{notesLabel(q.chord)}</p>
           </div>
+        ) : (
+          <>
+            {answered && (
+              <div className="cs-reveal">
+                <span className="cs-reveal-label">{picked === '' ? '시간 초과 · 정답 코드' : '정답 코드'}</span>
+                <h1 className="cs-name" data-testid="reveal">
+                  {q.answer}
+                </h1>
+              </div>
+            )}
+            <div className="cs-dia-card">
+              <ChordDiagram chord={q.chord} size="lg" label="코드 운지표 문제" />
+            </div>
+            {!answered && <h2 className="cs-ask">이 코드의 이름은?</h2>}
+          </>
         )}
-        <div className="cs-dia-card">
-          <ChordDiagram chord={q.chord} size="lg" label="코드 운지표 문제" />
-        </div>
-        {!answered && <h2 className="cs-ask">이 코드의 이름은?</h2>}
       </main>
 
       <footer className="cs-quizfoot">
-        <div className="cs-opts" aria-label={answered ? '정답 확인' : '정답 선택'}>
-          {q.options.map((o) => {
+        <div className={`cs-opts ${byDiagram ? 'diagram' : ''}`} aria-label={answered ? '정답 확인' : '정답 선택'}>
+          {q.options.map((o, i) => {
             const state = !answered ? '' : o === q.answer ? 'right' : o === picked ? 'wrong' : 'dim'
+            if (byDiagram) {
+              const chord = CHORDS.find((c) => c.name === o)
+              return (
+                <button
+                  key={o}
+                  type="button"
+                  className={`cs-dopt ${state}`}
+                  data-option={o}
+                  aria-label={`보기 ${i + 1}`}
+                  disabled={answered}
+                  onClick={() => answer(o)}
+                >
+                  <ChordDiagram chord={chord} size="mini" label={answered ? `${o} 운지표` : `보기 ${i + 1} 운지표`} />
+                  {answered && (
+                    <span className="cs-dopt-name">
+                      {state === 'right' && <IconCheckCircle />}
+                      {state === 'wrong' && <IconCancel />}
+                      {o}
+                    </span>
+                  )}
+                </button>
+              )
+            }
             return (
               <button key={o} type="button" className={`cs-opt ${state}`} disabled={answered} onClick={() => answer(o)}>
                 {state === 'right' && <IconCheckCircle />}

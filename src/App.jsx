@@ -3,6 +3,7 @@ import Setup from './components/Setup.jsx'
 import Play from './components/Play.jsx'
 import End from './components/End.jsx'
 import ChordStudy from './components/ChordStudy.jsx'
+import ThemeSwitcher from './components/ThemeSwitcher.jsx'
 import { NOTE_SETS, buildDeck } from './lib/deck.js'
 import { buildFretDeck } from './lib/fretboard.js'
 import useMediaQuery from './hooks/useMediaQuery.js'
@@ -70,6 +71,7 @@ export default function App() {
   if (section === 'chords') {
     return (
       <div className="app">
+        <ThemeSwitcher />
         <ChordStudy topSlot={tabs} />
       </div>
     )
@@ -77,6 +79,7 @@ export default function App() {
 
   return (
     <div className={`app ${horizontal ? 'wide' : ''}`}>
+      <ThemeSwitcher hideTab={phase === 'play'} />
       {phase === 'setup' && tabs}
       <h1>Chord Card</h1>
       {phase === 'setup' && <Setup initial={config} onStart={start} />}

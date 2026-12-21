@@ -16,7 +16,7 @@ function StatusDots({ status }) {
   )
 }
 
-export default function ChordList({ progress, type, onType, onOpen, onQuiz, onCards, onToggleKnown, topSlot }) {
+export default function ChordList({ progress, type, onType, onOpen, onQuiz, onCards, onToggleKnown, topSlot, quizMode, onQuizMode }) {
   const [sheet, setSheet] = useState(false)
   const list = chordsOfType(type)
   const memorizedCount = list.filter((c) => statusOf(c.name, progress) === 2).length
@@ -76,6 +76,23 @@ export default function ChordList({ progress, type, onType, onOpen, onQuiz, onCa
       </div>
 
       <footer className="cs-bar">
+        <div className="cs-modeseg" role="radiogroup" aria-label="퀴즈 방식">
+          {[
+            ['name', '운지표 → 이름'],
+            ['diagram', '이름 → 운지표'],
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={quizMode === key}
+              className={quizMode === key ? 'on' : ''}
+              onClick={() => onQuizMode(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <button type="button" className="cs-btn soft" onClick={() => onCards(list)}>
           <IconCards />
           <span>플래시카드</span>

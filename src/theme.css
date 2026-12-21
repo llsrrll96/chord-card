@@ -1,0 +1,65 @@
+/* ===== 테마 (배경) — 오리지널 일러스트(CSS/SVG), 외부 이미지 없음 ===== */
+/* 배경 그림: 실제 배경(.bg-layer)과 선택창 미리보기(.theme-thumb)가 같이 쓴다 */
+.art-ninja {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='700'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='40' cy='30' r='1.6' opacity='0.9'/%3E%3Ccircle cx='120' cy='90' r='1' opacity='0.7'/%3E%3Ccircle cx='210' cy='40' r='1.3' opacity='0.8'/%3E%3Ccircle cx='300' cy='120' r='1' opacity='0.6'/%3E%3Ccircle cx='380' cy='28' r='1.8' opacity='0.9'/%3E%3Ccircle cx='470' cy='80' r='1' opacity='0.7'/%3E%3Ccircle cx='560' cy='150' r='1.4' opacity='0.8'/%3E%3Ccircle cx='80' cy='170' r='1' opacity='0.5'/%3E%3Ccircle cx='260' cy='200' r='1.2' opacity='0.6'/%3E%3Ccircle cx='430' cy='190' r='1' opacity='0.5'/%3E%3Ccircle cx='520' cy='30' r='1.2' opacity='0.8'/%3E%3Ccircle cx='180' cy='140' r='0.8' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 250 Q150 170 300 230 T600 205 T900 240 T1200 195 V400 H0Z' fill='%233b2766' opacity='.92'/%3E%3Cpath d='M0 305 Q200 235 380 292 T760 270 T1200 300 V400 H0Z' fill='%23231849'/%3E%3Cg fill='%23120d2a'%3E%3Cpath d='M0 360 H1200 V400 H0Z'/%3E%3Crect x='110' y='300' width='54' height='62'/%3E%3Cpath d='M92 300 Q137 262 182 300Z'/%3E%3Crect x='131' y='248' width='12' height='18'/%3E%3Crect x='96' y='330' width='82' height='32'/%3E%3Cpath d='M80 330 Q137 305 194 330Z'/%3E%3Crect x='640' y='318' width='46' height='44'/%3E%3Cpath d='M624 318 Q663 288 702 318Z'/%3E%3Crect x='700' y='338' width='70' height='24'/%3E%3Cpath d='M688 338 Q735 318 782 338Z'/%3E%3Crect x='985' y='282' width='64' height='80'/%3E%3Cpath d='M965 282 Q1017 240 1069 282Z'/%3E%3Crect x='1011' y='226' width='12' height='20'/%3E%3Crect x='960' y='326' width='114' height='36'/%3E%3Cpath d='M944 326 Q1017 298 1090 326Z'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 72% 80%, #fff6cf 0 5%, #ffd27a 6%, rgba(255, 150, 60, 0.55) 17%, transparent 42%),
+    linear-gradient(180deg, #0c1636 0%, #2d2358 30%, #8a3f4a 56%, #e0703a 78%, #ffb35c 100%);
+  background-repeat: repeat-x, no-repeat, no-repeat, no-repeat;
+  background-size: 600px 700px, 100% 40%, 100% 100%, 100% 100%;
+  background-position: top left, bottom, center, center;
+}
+.art-crayon {
+  background-color: #12213f;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.6'%3E%3Cpath d='M60 40 L70 62 L94 64 L76 80 L82 104 L60 92 L38 104 L44 80 L26 64 L50 62 Z' stroke='%23ffd93d'/%3E%3Cpath d='M300 70 C300 50 270 45 270 68 C270 90 300 105 300 118 C300 105 330 90 330 68 C330 45 300 50 300 70 Z' stroke='%23ff5a5f'/%3E%3Cpath d='M120 232 q-30 0 -30 -22 q0 -22 28 -20 q6 -26 38 -22 q30 4 28 30 q28 2 26 22 q-2 14 -22 14 Z' stroke='%235ec8ff'/%3E%3Cpath d='M330 262 c0 -20 28 -20 28 0 c0 28 -44 28 -44 -2 c0 -36 62 -36 62 4' stroke='%234ade80'/%3E%3Cpath d='M30 360 l22 -22 l22 22 l22 -22 l22 22 l22 -22' stroke='%23ff9f43'/%3E%3Ccircle cx='250' cy='370' r='24' stroke='%23ffd93d'/%3E%3Cpath d='M250 334 v-8 M250 414 v8 M214 370 h-8 M286 370 h8 M224 344 l-6 -6 M276 344 l6 -6 M224 396 l-6 6 M276 396 l6 6' stroke='%23ffd93d'/%3E%3Cpath d='M240 376 q10 10 20 0' stroke='%23ffd93d' stroke-width='4'/%3E%3Cpath d='M190 40 q10 -14 20 0 q10 14 20 0' stroke='%235ec8ff'/%3E%3Ccircle cx='380' cy='170' r='6' stroke='%23ff5a5f'/%3E%3Ccircle cx='20' cy='200' r='5' stroke='%234ade80'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #162a52 0%, #11304a 55%, #14352f 100%);
+  background-size: 420px 420px, 100% 100%;
+}
+.art-custom {
+  background: #0b0a10 var(--custom-bg, none) center / cover no-repeat;
+}
+
+/* 화면 전체 배경 레이어 (기본 테마에서는 숨김: 기존 보라/청록 오로라 사용) */
+.bg-layer { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+html:not([data-theme='default']) .bg-layer { display: block; }
+html:not([data-theme='default']) body { background-image: none; }
+/* 글자·운지표가 잘 보이도록 가운데를 어둡게 눌러 준다 */
+.bg-layer::after { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 42%, rgba(11, 10, 16, 0.8) 0%, rgba(11, 10, 16, 0.5) 55%, rgba(11, 10, 16, 0.12) 100%); }
+html[data-theme='custom'] .bg-layer::after { background: linear-gradient(180deg, rgba(11, 10, 16, 0.55), rgba(11, 10, 16, 0.75)); }
+/* 닌자 마을: 나뭇잎이 천천히 흘러간다 */
+html[data-theme='ninja'] .bg-layer::before { content: ''; position: absolute; inset: 0; z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cpath transform='translate(60 60) rotate(20) scale(1)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23ff9a3c' opacity='.55'/%3E%3Cpath transform='translate(300 40) rotate(-40) scale(0.8)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23ffb866' opacity='.55'/%3E%3Cpath transform='translate(430 220) rotate(60) scale(1.1)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23e8743b' opacity='.55'/%3E%3Cpath transform='translate(140 300) rotate(-10) scale(0.9)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23ffb866' opacity='.55'/%3E%3Cpath transform='translate(330 430) rotate(35) scale(1)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23ff9a3c' opacity='.55'/%3E%3Cpath transform='translate(40 470) rotate(-60) scale(0.7)' d='M0 0 C14 -10 30 -6 38 8 C26 18 10 16 0 0Z M0 0 L-8 -3' fill='%23e8743b' opacity='.55'/%3E%3C/svg%3E") 0 0 / 520px 520px repeat; animation: leaf-drift 70s linear infinite; }
+@keyframes leaf-drift { to { background-position: 520px 520px; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme='ninja'] .bg-layer::before { animation: none; } }
+.bg-layer::after { z-index: 2; }
+
+/* ===== 옆 테마 버튼 + 선택창 ===== */
+.theme-tab { position: fixed; z-index: 30; right: 0; top: 42%; width: 26px; padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  border: 1px solid var(--outline-variant); border-right: 0; border-radius: 12px 0 0 12px; background: rgba(28, 27, 37, 0.78); backdrop-filter: blur(8px);
+  color: var(--secondary); font-size: 11px; font-weight: 700; writing-mode: vertical-rl; letter-spacing: 0.15em; }
+.theme-tab svg { width: 16px; height: 16px; }
+.theme-tab:hover { background: rgba(48, 46, 61, 0.9); }
+.theme-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(7, 6, 11, 0.7); }
+.theme-drawer { position: fixed; z-index: 70; top: 0; right: 0; bottom: 0; width: min(88vw, 340px); display: flex; flex-direction: column; gap: 14px; padding: 20px 18px;
+  background: var(--container); border-left: 1px solid var(--outline-variant); overflow-y: auto; animation: drawer-in 0.2s ease-out; }
+@keyframes drawer-in { from { transform: translateX(24px); opacity: 0; } }
+.theme-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.theme-list { display: flex; flex-direction: column; gap: 12px; }
+.theme-card { position: relative; text-align: left; border-radius: var(--r-lg); border: 2px solid var(--outline-variant); background: var(--low); overflow: hidden; padding: 0; }
+.theme-card.on { border-color: var(--secondary); }
+.theme-thumb { display: block; height: 86px; position: relative; }
+.theme-thumb.art-default { background-color: var(--bg); background-image: radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.5), transparent 55%), radial-gradient(circle at 85% 90%, rgba(6, 182, 212, 0.45), transparent 55%); }
+.theme-thumb.empty { display: grid; place-items: center; color: var(--outline); background: var(--high); }
+.theme-thumb.empty svg { width: 26px; height: 26px; }
+.theme-meta { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; }
+.theme-meta b { font-family: var(--font-display); font-size: 16px; }
+.theme-meta span { font-size: 12px; color: var(--on-variant); }
+.theme-check { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--secondary); color: var(--on-secondary); }
+.theme-check svg { width: 14px; height: 14px; }
+.theme-actions { display: flex; gap: 8px; margin-top: -4px; }
+.theme-actions .cs-btn { flex: 1; min-height: 40px; font-size: 13px; }
+.theme-note { font-size: 12px; color: var(--outline); line-height: 1.5; }
+.theme-error { font-size: 12px; color: var(--error); }

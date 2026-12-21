@@ -17,6 +17,7 @@ import {
 export default function ChordStudy({ topSlot }) {
   const [progress, setProgress] = useState(loadProgress)
   const [type, setType] = useState('핵심')
+  const [quizMode, setQuizMode] = useState('name') // name: 운지표→이름 · diagram: 이름→운지표
   const [view, setView] = useState({ name: 'list' })
   const [runId, setRunId] = useState(0)
   const progressRef = useRef(progress)
@@ -30,10 +31,10 @@ export default function ChordStudy({ topSlot }) {
   const seen = useCallback((name) => setProgress((p) => markSeen(p, name)), [])
   const answer = useCallback((name, ok) => setProgress((p) => recordAnswer(p, name, ok)), [])
 
-  const startQuiz = (deckChords, pool) => {
+  const startQuiz = (deckChords, pool, mode = quizMode) => {
     const questions = buildQuiz({ deckChords, pool, progress: progressRef.current })
     setRunId((n) => n + 1)
-    setView({ name: 'quiz', questions, pool })
+    setView({ name: 'quiz', questions, pool, mode })
   }
   const toList = () => setView({ name: 'list' })
 
@@ -57,9 +58,10 @@ export default function ChordStudy({ topSlot }) {
       <ChordQuiz
         key={runId}
         questions={view.questions}
+        mode={view.mode}
         onAnswer={answer}
         onClose={toList}
-        onFinish={(r) => setView({ name: 'result', ...r, pool: view.pool })}
+        onFinish={(r) => setView({ name: 'result', ...r, pool: view.pool, mode: view.mode })}
       />
     )
   }
@@ -69,7 +71,7 @@ export default function ChordStudy({ topSlot }) {
         results={view.results}
         elapsedMs={view.elapsedMs}
         onList={toList}
-        onRetryMissed={(missed) => startQuiz(missed, view.pool)}
+        onRetryMissed={(missed) => startQuiz(missed, view.pool, view.mode)}
         onReview={(missed, c) =>
           setView({ name: 'detail', deck: missed, index: missed.indexOf(c), from: 'result', back: view })
         }
@@ -84,6 +86,8 @@ export default function ChordStudy({ topSlot }) {
       topSlot={topSlot}
       onOpen={(deck, index) => setView({ name: 'detail', deck, index, from: 'list' })}
       onCards={(deck) => setView({ name: 'detail', deck, index: 0, from: 'list' })}
+      quizMode={quizMode}
+      onQuizMode={setQuizMode}
       onQuiz={(deck) => startQuiz(deck, deck.length >= 4 ? deck : CHORDS)}
       onToggleKnown={toggleMemorized}
     />

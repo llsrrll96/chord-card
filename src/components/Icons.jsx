@@ -114,3 +114,24 @@ export const IconCards = (p) => (
     <path d="M7 3h12a2 2 0 012 2v12" />
   </svg>
 )
+
+export const IconPalette = (p) => (
+  <svg {...line} {...p}>
+    <path d="M12 3a9 9 0 100 18c1.4 0 2-.9 2-1.7 0-.9-.6-1.2-.6-2.1 0-.9.7-1.6 1.7-1.6H17a4 4 0 004-4c0-4.4-4-8.6-9-8.6z" />
+    <circle cx="7.5" cy="11" r="1" />
+    <circle cx="10" cy="7" r="1" />
+    <circle cx="15" cy="7" r="1" />
+  </svg>
+)
+export const IconUpload = (p) => (
+  <svg {...line} {...p}>
+    <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
+  </svg>
+)
+export const IconImage = (p) => (
+  <svg {...line} {...p}>
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <circle cx="9" cy="10" r="1.6" />
+    <path d="M21 16l-5-5-8 9" />
+  </svg>
+)

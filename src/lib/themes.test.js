@@ -1,0 +1,48 @@
+import { describe, it, expect } from 'vitest'
+import { THEMES, THEME_KEY, IMAGE_KEY, loadTheme, saveTheme, loadImage, saveImage, fitSize } from './themes.js'
+
+const memStorage = (init = {}) => {
+  const s = { ...init }
+  return { getItem: (k) => s[k] ?? null, setItem: (k, v) => (s[k] = String(v)), removeItem: (k) => delete s[k], _s: s }
+}
+
+describe('테마', () => {
+  it('기본 + 오리지널 2개, id 가 겹치지 않는다', () => {
+    expect(THEMES.map((t) => t.id)).toEqual(['default', 'ninja', 'crayon'])
+  })
+
+  it('저장된 값이 없거나 이상하면 기본', () => {
+    expect(loadTheme(memStorage())).toBe('default')
+    expect(loadTheme(memStorage({ [THEME_KEY]: 'nope' }))).toBe('default')
+  })
+
+  it('저장/불러오기', () => {
+    const st = memStorage()
+    expect(saveTheme('ninja', st)).toBe(true)
+    expect(loadTheme(st)).toBe('ninja')
+  })
+
+  it('custom 은 이미지가 있을 때만 유효', () => {
+    expect(loadTheme(memStorage({ [THEME_KEY]: 'custom' }))).toBe('default')
+    expect(loadTheme(memStorage({ [THEME_KEY]: 'custom', [IMAGE_KEY]: 'data:image/jpeg;base64,xx' }))).toBe('custom')
+  })
+
+  it('이미지 저장 실패(용량 초과)는 false', () => {
+    const st = { getItem: () => null, setItem: () => { throw new Error('quota') }, removeItem: () => {} }
+    expect(saveImage('data:x', st)).toBe(false)
+  })
+
+  it('이미지 저장/삭제', () => {
+    const st = memStorage()
+    saveImage('data:image/jpeg;base64,aa', st)
+    expect(loadImage(st)).toBe('data:image/jpeg;base64,aa')
+    saveImage(null, st)
+    expect(loadImage(st)).toBeNull()
+  })
+
+  it('이미지 축소 크기: 긴 변 기준, 확대 없음', () => {
+    expect(fitSize(4000, 2000)).toEqual({ width: 1280, height: 640 })
+    expect(fitSize(1000, 3000)).toEqual({ width: 427, height: 1280 })
+    expect(fitSize(800, 600)).toEqual({ width: 800, height: 600 })
+  })
+})

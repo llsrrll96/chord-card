@@ -17,6 +17,11 @@ describe('코드 데이터', () => {
     expect(chordsOfType('maj7').map((c) => c.name)).toEqual(['Cmaj7', 'Gmaj7', 'Fmaj7', 'Dmaj7', 'Amaj7'])
   })
 
+  it('모든 코드의 운지가 서로 달라서 운지표로 구분할 수 있다', () => {
+    const shapes = CHORDS.map((c) => c.frets.join(','))
+    expect(new Set(shapes).size).toBe(CHORDS.length)
+  })
+
   it('운지 배열이 6줄이고 규칙에 맞다', () => {
     for (const c of CHORDS) {
       expect(c.frets).toHaveLength(6)
