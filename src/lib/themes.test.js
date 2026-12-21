@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  THEMES, THEME_KEY, IMAGE_KEY, loadTheme, saveTheme, loadImage, saveImage, fitSize,
+  THEMES, DEFAULT_THEME, THEME_KEY, IMAGE_KEY, loadTheme, saveTheme, loadImage, saveImage, fitSize,
   isFileTheme, themeImageCandidates, themeImageHint,
 } from './themes.js'
 
@@ -11,7 +11,7 @@ const memStorage = (init = {}) => {
 
 describe('테마', () => {
   it('기본 + 오리지널 3개(닌자 마을·크레용 낙서·겨울) + 내가 넣는 이미지 테마 2개', () => {
-    expect(THEMES.map((t) => t.id)).toEqual(['default', 'ninja', 'crayon', 'winter', 'naruto', 'jjanggu'])
+    expect(THEMES.map((t) => t.id)).toEqual(['winter', 'default', 'ninja', 'crayon', 'naruto', 'jjanggu'])
     expect(THEMES.filter((t) => t.file).map((t) => t.file)).toEqual(['naruto', 'jjanggu'])
     expect(isFileTheme('naruto')).toBe(true)
     expect(isFileTheme('ninja')).toBe(false)
@@ -30,9 +30,14 @@ describe('테마', () => {
     expect(loadTheme(st)).toBe('jjanggu')
   })
 
-  it('저장된 값이 없거나 이상하면 기본', () => {
-    expect(loadTheme(memStorage())).toBe('default')
-    expect(loadTheme(memStorage({ [THEME_KEY]: 'nope' }))).toBe('default')
+  it('처음 열면(저장된 값이 없거나 이상하면) 겨울 테마', () => {
+    expect(DEFAULT_THEME).toBe('winter')
+    expect(loadTheme(memStorage())).toBe('winter')
+    expect(loadTheme(memStorage({ [THEME_KEY]: 'nope' }))).toBe('winter')
+  })
+
+  it('예전 기본(오로라)을 골랐던 사람은 그대로 오로라', () => {
+    expect(loadTheme(memStorage({ [THEME_KEY]: 'default' }))).toBe('default')
   })
 
   it('저장/불러오기', () => {
@@ -42,7 +47,7 @@ describe('테마', () => {
   })
 
   it('custom 은 이미지가 있을 때만 유효', () => {
-    expect(loadTheme(memStorage({ [THEME_KEY]: 'custom' }))).toBe('default')
+    expect(loadTheme(memStorage({ [THEME_KEY]: 'custom' }))).toBe('winter')
     expect(loadTheme(memStorage({ [THEME_KEY]: 'custom', [IMAGE_KEY]: 'data:image/jpeg;base64,xx' }))).toBe('custom')
   })
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { IconPalette, IconClose, IconCheck, IconUpload, IconImage } from './Icons.jsx'
 import {
   THEMES,
+  DEFAULT_THEME,
   findThemeImage,
   isFileTheme,
   themeImageHint,
@@ -33,8 +34,8 @@ export default function ThemeSwitcher({ hideTab = false }) {
     }
   }, [])
 
-  // 고른 테마의 이미지 파일이 없으면 기본 배경으로 보여 준다 (선택 자체는 유지)
-  const shown = isFileTheme(theme) && found[theme] === null ? 'default' : theme
+  // 고른 테마의 이미지 파일이 없으면 기본 테마 배경으로 보여 준다 (선택 자체는 유지)
+  const shown = isFileTheme(theme) && found[theme] === null ? DEFAULT_THEME : theme
   const artOf = (id) => (isFileTheme(id) || id === 'custom' ? 'art-custom' : `art-${id}`)
   const bgOf = (id) => (isFileTheme(id) ? found[id] : id === 'custom' ? image : null)
   const styleOf = (id) => (bgOf(id) ? { '--custom-bg': `url("${bgOf(id)}")` } : undefined)
@@ -66,7 +67,7 @@ export default function ThemeSwitcher({ hideTab = false }) {
   const clearImage = () => {
     setImage(null)
     saveImage(null)
-    choose('default')
+    choose(DEFAULT_THEME)
     setError('')
   }
 

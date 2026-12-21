@@ -1,9 +1,9 @@
 // 테마: 배경 그림만 바뀌고 UI(카드·버튼·운지표 색)는 그대로다
 export const THEMES = [
-  { id: 'default', name: '기본', desc: '보라·청록 오로라가 있는 어두운 배경' },
+  { id: 'winter', name: '겨울', desc: '눈 내리는 밤, 눈 쌓인 얼음빛 버튼' },
+  { id: 'default', name: '오로라', desc: '보라·청록 오로라가 있는 어두운 배경' },
   { id: 'ninja', name: '닌자 마을', desc: '지붕 너머로 해가 지는 노을, 흩날리는 나뭇잎' },
   { id: 'crayon', name: '크레용 낙서', desc: '밤색 도화지에 크레용으로 끄적인 별·하트·구름' },
-  { id: 'winter', name: '겨울', desc: '눈 내리는 밤, 눈 쌓인 얼음빛 버튼' },
   // 아래 둘은 사용자가 public/themes/ 폴더에 직접 넣은 이미지를 배경으로 쓴다 (file = 파일 이름, 확장자 제외)
   { id: 'naruto', name: '나루토', desc: '내가 넣은 이미지', file: 'naruto' },
   { id: 'jjanggu', name: '짱구', desc: '내가 넣은 이미지', file: 'jjanggu' },
@@ -14,6 +14,7 @@ export const isFileTheme = (id) => Boolean(themeById(id)?.file)
 // public/themes/<file>.<ext> 후보 경로 (앞에서부터 찾는다)
 export const themeImageCandidates = (file, base = '/') => IMAGE_EXTS.map((ext) => `${base}themes/${file}.${ext}`)
 export const themeImageHint = (file) => `public/themes/${file}.jpg`
+export const DEFAULT_THEME = 'winter' // 처음 열었을 때(저장된 선택이 없을 때)의 테마
 export const THEME_KEY = 'chord-card:theme'
 export const IMAGE_KEY = 'chord-card:theme-image'
 export const MAX_IMAGE_SIDE = 1280
@@ -24,12 +25,12 @@ export function loadTheme(storage = globalThis.localStorage) {
   try {
     const id = storage.getItem(THEME_KEY)
     const image = storage.getItem(IMAGE_KEY)
-    if (id === 'custom') return image ? 'custom' : 'default'
+    if (id === 'custom') return image ? 'custom' : DEFAULT_THEME
     if (ids().includes(id)) return id
   } catch {
     /* 저장소를 쓸 수 없는 환경 */
   }
-  return 'default'
+  return DEFAULT_THEME
 }
 
 export function saveTheme(id, storage = globalThis.localStorage) {
