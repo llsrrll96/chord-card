@@ -104,14 +104,14 @@ describe('구성음 표기', () => {
 })
 
 describe('바레 감지', () => {
-  it('F / Fm / B / Bm 은 풀 바레, Dm7 은 두 줄짜리 미니 바레', () => {
+  it('F 계열 / B / Bm / B♭ 은 바레, Dm7 은 두 줄짜리 미니 바레', () => {
     expect(findBarre(byName('Dm7'))).toEqual({ finger: 1, fret: 1, from: 4, to: 5 })
     expect(findBarre(byName('F'))).toEqual({ finger: 1, fret: 1, from: 0, to: 5 })
     expect(findBarre(byName('Fm'))).toEqual({ finger: 1, fret: 1, from: 0, to: 5 })
     expect(findBarre(byName('Bm'))).toEqual({ finger: 1, fret: 2, from: 1, to: 5 })
     expect(findBarre(byName('B'))).toEqual({ finger: 1, fret: 2, from: 1, to: 5 })
     const barres = CHORDS.filter((c) => findBarre(c)).map((c) => c.name)
-    expect(barres.sort()).toEqual(['B', 'Bm', 'Dm7', 'F', 'Fm'])
+    expect(barres.sort()).toEqual(['B', 'Bm', 'B♭', 'Dm7', 'F', 'F7', 'Fm', 'Fm7'].sort())
   })
 })
 

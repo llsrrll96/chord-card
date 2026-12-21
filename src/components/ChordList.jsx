@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import ChordDiagram from './ChordDiagram.jsx'
 import { IconChecklist, IconCheck, IconClose, IconCards, IconArrowRight } from './Icons.jsx'
 import { CHORDS, CHORD_TYPES, FILTERS, chordsOfType } from '../lib/chords.js'
@@ -18,6 +18,28 @@ function StatusDots({ status }) {
 
 export default function ChordList({ progress, type, onType, onOpen, onQuiz, onCards, onToggleKnown, topSlot, quizMode, onQuizMode }) {
   const [sheet, setSheet] = useState(false)
+  const filterRef = useRef(null)
+  const [edge, setEdge] = useState({ left: false, right: false })
+  const updateEdge = useCallback(() => {
+    const el = filterRef.current
+    if (!el) return
+    const left = el.scrollLeft > 4
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+    setEdge((e) => (e.left === left && e.right === right ? e : { left, right }))
+  }, [])
+  // 선택한 칩이 가려져 있으면 가운데로 스크롤하고, 끝에 걸쳐 잘려 보이면 페이드를 켠다
+  useEffect(() => {
+    const el = filterRef.current
+    if (!el) return
+    const on = el.querySelector('.cs-chip.on')
+    if (on) {
+      const target = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2
+      el.scrollTo({ left: Math.max(0, target), behavior: 'smooth' })
+    }
+    updateEdge()
+    window.addEventListener('resize', updateEdge)
+    return () => window.removeEventListener('resize', updateEdge)
+  }, [type, updateEdge])
   const list = chordsOfType(type)
   const memorizedCount = list.filter((c) => statusOf(c.name, progress) === 2).length
 
@@ -33,7 +55,15 @@ export default function ChordList({ progress, type, onType, onOpen, onQuiz, onCa
           </button>
         </div>
         <div className="cs-row sub">
-          <div className="cs-filter" role="tablist" aria-label="코드 유형 필터">
+          <div
+            className="cs-filter"
+            ref={filterRef}
+            onScroll={updateEdge}
+            data-edge-left={edge.left}
+            data-edge-right={edge.right}
+            role="tablist"
+            aria-label="코드 유형 필터"
+          >
             {FILTERS.map((t) => (
               <button
                 key={t}

@@ -409,6 +409,9 @@ body {
 .cs-chipbtn svg { width: 16px; height: 16px; color: var(--secondary); }
 .cs-filter { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
 .cs-filter::-webkit-scrollbar { display: none; }
+.cs-filter[data-edge-right='true'] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.cs-filter[data-edge-left='true'] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+.cs-filter[data-edge-left='true'][data-edge-right='true'] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 .cs-chip { flex-shrink: 0; min-height: 38px; padding: 0 16px; border-radius: 999px; background: var(--container); border: 1px solid var(--outline-variant); color: var(--on-variant); font-size: 13px; font-weight: 600; }
 .cs-chip.on { background: var(--highest); border-color: var(--secondary); color: var(--on-surface); }
 
