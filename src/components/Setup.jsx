@@ -118,6 +118,7 @@ export default function Setup({ initial, onStart }) {
           value={seconds}
           min={0}
           max={60}
+          bigStep={5}
           suffix="초"
           onChange={(v) => {
             setSecondsTouched(true)

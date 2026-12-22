@@ -193,6 +193,13 @@ body {
 .stepper-value input::-webkit-outer-spin-button,
 .stepper-value input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .stepper-value span { font-size: 12px; color: var(--outline); }
+.stepper-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.stepper-quick button {
+  min-height: 34px; border-radius: 999px; background: var(--low); border: 1px solid var(--outline-variant);
+  color: var(--on-variant); font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+}
+.stepper-quick button:active:not(:disabled) { background: var(--high); }
+.stepper-quick button:disabled { opacity: 0.35; }
 .hint { font-size: 12px; color: var(--outline); margin-top: 6px; }
 .hint-wide { margin: -4px 0 20px; }
 

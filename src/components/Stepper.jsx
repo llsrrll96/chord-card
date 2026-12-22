@@ -1,4 +1,4 @@
-export default function Stepper({ id, label, value, min, max, step = 1, suffix, hint, onChange }) {
+export default function Stepper({ id, label, value, min, max, step = 1, bigStep, suffix, hint, onChange }) {
   const num = value === '' ? min : Number(value)
   const clamp = (v) => Math.min(max, Math.max(min, v))
 
@@ -36,6 +36,28 @@ export default function Stepper({ id, label, value, min, max, step = 1, suffix, 
           +
         </button>
       </div>
+      {bigStep && (
+        <div className="stepper-quick">
+          <button
+            type="button"
+            aria-label={`${label} ${bigStep}${suffix} 줄이기`}
+            disabled={num <= min}
+            onClick={() => onChange(clamp(num - bigStep))}
+          >
+            −{bigStep}
+            {suffix}
+          </button>
+          <button
+            type="button"
+            aria-label={`${label} ${bigStep}${suffix} 늘리기`}
+            disabled={num >= max}
+            onClick={() => onChange(clamp(num + bigStep))}
+          >
+            +{bigStep}
+            {suffix}
+          </button>
+        </div>
+      )}
       {hint && <div className="hint">{hint}</div>}
     </div>
   )
