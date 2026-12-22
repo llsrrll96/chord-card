@@ -109,6 +109,7 @@ export default function Setup({ initial, onStart }) {
           value={count}
           min={1}
           max={200}
+          bigStep={5}
           suffix="장"
           onChange={setCount}
         />
