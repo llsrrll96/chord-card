@@ -103,6 +103,14 @@ describe('구성음 표기', () => {
   })
 })
 
+describe('F♯m7', () => {
+  it('구성음 F♯ A C♯ E, 베이스는 F♯, 2프렛 풀 바레', () => {
+    const c = byName('F♯m7')
+    expect(c.notes).toEqual(['F♯', 'A', `C${SHARP}`, 'E'])
+    expect(findBarre(c)).toEqual({ finger: 1, fret: 2, from: 0, to: 5 })
+  })
+})
+
 describe('바레 감지', () => {
   it('F 계열 / B / Bm / B♭ 은 바레, Dm7 은 두 줄짜리 미니 바레', () => {
     expect(findBarre(byName('Dm7'))).toEqual({ finger: 1, fret: 1, from: 4, to: 5 })
@@ -111,7 +119,7 @@ describe('바레 감지', () => {
     expect(findBarre(byName('Bm'))).toEqual({ finger: 1, fret: 2, from: 1, to: 5 })
     expect(findBarre(byName('B'))).toEqual({ finger: 1, fret: 2, from: 1, to: 5 })
     const barres = CHORDS.filter((c) => findBarre(c)).map((c) => c.name)
-    expect(barres.sort()).toEqual(['B', 'Bm', 'B♭', 'Dm7', 'F', 'F7', 'Fm', 'Fm7'].sort())
+    expect(barres.sort()).toEqual(['B', 'Bm', 'B♭', 'Dm7', 'F', 'F7', 'Fm', 'Fm7', 'F♯m7'].sort())
   })
 })
 
