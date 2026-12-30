@@ -16,5 +16,5 @@
   // ▼ 랭킹 저장소(KV): 한 번만 만들고 id를 붙여 넣으면 랭킹이 켜집니다. (README "랭킹 켜기" 참고)
   //   1) npx wrangler kv namespace create RANKING   → 출력된 id 복사
   //   2) 아래 줄의 맨 앞 // 를 지우고 id를 교체
-  // "kv_namespaces": [{ "binding": "RANKING", "id": "여기에_KV_ID" }]
+  "kv_namespaces": [{ "binding": "RANKING", "id": "c90d486c79e74fd48ef9f6666d37c57e" }]
 }
