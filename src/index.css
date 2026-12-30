@@ -395,7 +395,7 @@ body {
 .meta-actions { display: flex; align-items: center; gap: 8px; }
 
 /* ===== 상단 탭 (음·지판 / 코드 외우기) ===== */
-.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; margin: 0 0 12px; border-radius: 999px; background: var(--container); border: 1px solid var(--outline-variant); }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 4px; margin: 0 0 12px; border-radius: 999px; background: var(--container); border: 1px solid var(--outline-variant); }
 .tabs button { border: 0; background: none; border-radius: 999px; padding: 9px 0; font-size: 14px; font-weight: 600; color: var(--outline); }
 .tabs button.on { color: var(--on-surface); background: linear-gradient(135deg, var(--purple), var(--cyan)); }
 
@@ -540,3 +540,44 @@ body {
 .cs-dopt.wrong { border-color: var(--error); background: rgba(147, 0, 10, 0.35); }
 .cs-dopt.wrong .cs-dopt-name { color: var(--error); }
 .cs-dopt.dim { opacity: 0.55; }
+
+/* ===== 주간 랭킹 ===== */
+.rk .setup-head { margin-bottom: 14px; }
+.rk-rules { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; }
+.rk-rules li { font-size: 12px; font-weight: 600; color: var(--secondary); padding: 4px 10px; border-radius: 999px; background: var(--low); border: 1px solid var(--outline-variant); }
+.rk-seg { margin-bottom: 10px; }
+.rk-seg button { padding: 10px 4px; }
+.rk-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--outline); margin-bottom: 10px; }
+.rk-refresh { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--outline-variant); background: var(--low); color: var(--on-variant); display: grid; place-items: center; flex: none; }
+.rk-refresh svg { width: 16px; height: 16px; }
+.rk-list { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rk-row { display: grid; grid-template-columns: 30px 1fr auto auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r); background: var(--low); border: 1px solid var(--outline-variant); }
+.rk-rank { font-weight: 700; color: var(--outline); text-align: center; }
+.rk-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk-acc { font-size: 12px; color: var(--outline); }
+.rk-time { font-size: 16px; }
+.rk-row.top .rk-rank { width: 26px; height: 26px; line-height: 26px; border-radius: 50%; color: var(--lowest); background: var(--grad); }
+.rk-row.top1 { border-color: var(--secondary); }
+.rk-row.me { outline: 2px solid var(--purple); outline-offset: -2px; }
+.rk-gap { text-align: center; color: var(--outline); line-height: 1; }
+.rk-empty { text-align: center; color: var(--on-variant); font-size: 14px; padding: 26px 8px; margin: 0 0 12px; border-radius: var(--r); background: var(--low); border: 1px dashed var(--outline-variant); }
+.rk-empty small { display: block; margin-top: 6px; font-size: 12px; color: var(--outline); }
+.rk-err { color: var(--error); }
+.rk-empty.rk-err { color: var(--on-variant); }
+.rk-go { margin-top: 4px; }
+.rk-howto { margin-top: 14px; font-size: 13px; color: var(--on-variant); }
+.rk-howto summary { cursor: pointer; color: var(--outline); }
+.rk-howto p { margin: 8px 0 0; line-height: 1.55; }
+.rk-pill { color: var(--lowest); background: var(--grad); border-color: transparent; }
+.rk-result .stats { margin-top: 4px; }
+.rk-note { font-size: 14px !important; color: var(--on-variant) !important; margin: 4px 0 16px !important; line-height: 1.5; }
+.rk-note.ok { color: var(--on-surface) !important; }
+.rk-note b { color: var(--secondary); }
+.rk-form { text-align: left; margin: 4px 0 14px; }
+.rk-form label { display: block; font-size: 13px; font-weight: 600; color: var(--on-variant); margin-bottom: 8px; }
+.rk-formrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.rk-formrow input { min-width: 0; padding: 13px 16px; border-radius: 999px; border: 1px solid var(--outline-variant); background: var(--low); color: var(--on-surface); font-size: 16px; }
+.rk-formrow input:focus { outline: 2px solid var(--purple); outline-offset: 1px; }
+.rk-formrow button { padding: 0 20px; border: 0; border-radius: 999px; font-weight: 700; color: var(--lowest); background: var(--grad); }
+.rk-formrow button:disabled { opacity: 0.4; }
+.rk-form small { display: block; margin-top: 6px; font-size: 12px; }

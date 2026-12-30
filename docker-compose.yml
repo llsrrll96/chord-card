@@ -9,6 +9,12 @@ services:
     volumes:
       - .:/app
       - /app/node_modules   # 컨테이너의 node_modules 유지
+    # 랭킹 규칙: 셸 환경변수나 .env 파일로 바꿀 수 있음  예) RANK_COUNT=5 docker compose --profile dev up
+    environment:
+      RANK_COUNT: ${RANK_COUNT:-10}              # 카드 수
+      RANK_SECONDS: ${RANK_SECONDS:-10}          # 카드당 제한 시간(초)
+      RANK_MIN_CORRECT: ${RANK_MIN_CORRECT:-}    # 기록 인정 최소 정답 (비우면 카드 수의 80%)
+      RANK_PENALTY_SEC: ${RANK_PENALTY_SEC:-5}   # 오답·시간 초과당 추가 초
     profiles: ["dev"]
 
   # 배포 확인용: 빌드 결과를 nginx로 서빙  →  http://localhost:8080

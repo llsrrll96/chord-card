@@ -19,7 +19,7 @@ const press = (fn) => (e) => {
   fn()
 }
 
-export default function Play({ deck, practice, orientation = 'vertical', setLabel, seconds, onFinish }) {
+export default function Play({ deck, practice, orientation = 'vertical', setLabel, seconds, ranked = false, onFinish }) {
   const [idx, setIdx] = useState(0)
   const [paused, setPaused] = useState(false)
   const [left, setLeft] = useState(seconds)
@@ -28,6 +28,8 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
 
   const elapsedRef = useRef(0) // 현재 카드에서 흐른 시간(ms)
   const statsRef = useRef({ correct: 0, wrong: 0, timeout: 0, skipped: 0, hinted: 0 })
+  const cardMsRef = useRef([]) // 카드별 반응 시간(ms) — 랭킹 기록용
+  const lastTickRef = useRef(0) // 타이머가 마지막으로 갱신된 시각
   const startRef = useRef(performance.now())
   const pausedMsRef = useRef(0)
   const pauseStartRef = useRef(0)
@@ -48,6 +50,7 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
         completed,
         elapsedMs: Math.max(0, now - startRef.current - pausedMs),
         stats: { ...statsRef.current },
+        cardMs: [...cardMsRef.current],
       })
     },
     [onFinish]
@@ -70,10 +73,20 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
     setIdx((i) => i + 1)
   }, [seconds])
 
+  // 지금 카드에서 흐른 시간(ms). 일시정지·피드백 중에는 늘지 않는다.
+  const liveMs = useCallback(() => {
+    const running = seconds > 0 && !paused && !feedback
+    const extra = running ? performance.now() - lastTickRef.current : 0
+    return Math.min(seconds * 1000, Math.max(0, elapsedRef.current + extra))
+  }, [seconds, paused, feedback])
+
   const skip = useCallback(() => {
-    if (isFret && !feedback) statsRef.current.skipped += 1
+    if (isFret && !feedback) {
+      statsRef.current.skipped += 1
+      cardMsRef.current.push(liveMs())
+    }
     goNext()
-  }, [isFret, feedback, goNext])
+  }, [isFret, feedback, goNext, liveMs])
 
   const togglePause = useCallback(() => {
     if (seconds === 0 || feedback) return
@@ -84,11 +97,15 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
 
   const quit = useCallback(() => finish(idx, false), [finish, idx])
 
-  const toggleHint = useCallback(() => setHint((h) => !h), [])
+  // 랭킹 판에서는 힌트를 쓸 수 없다
+  const toggleHint = useCallback(() => {
+    if (!ranked) setHint((h) => !h)
+  }, [ranked])
 
   const tap = (fret) => {
     if (feedback || paused || finished) return
     const ok = isCorrect(card.note, card.string, fret)
+    cardMsRef.current.push(liveMs())
     statsRef.current[ok ? 'correct' : 'wrong'] += 1
     if (hint) statsRef.current.hinted += 1
     setFeedback({ type: ok ? 'correct' : 'wrong', fret })
@@ -111,14 +128,17 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
     if (finished || seconds === 0 || paused || feedback) return
     let raf
     let last = performance.now()
+    lastTickRef.current = last
     const tick = (now) => {
       elapsedRef.current += now - last
       last = now
+      lastTickRef.current = now
       const remain = Math.max(0, seconds * 1000 - elapsedRef.current)
       setLeft(remain / 1000)
       if (remain <= 0) {
         if (isFret) {
           statsRef.current.timeout += 1
+          cardMsRef.current.push(seconds * 1000)
           setFeedback({ type: 'timeout' })
         } else {
           goNext()
@@ -274,12 +294,13 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
                 <div className="fh-meta">
                   <span className="mono strong">{counter}</span>
                   <span className="pill">{card.string}번줄</span>
+                  {ranked && <span className="pill rk-pill">랭킹</span>}
                 </div>
                 {msg}
               </div>
             </div>
             <div className="fh-actions">
-              {hintBtn}
+              {!ranked && hintBtn}
               {pauseBtn}
               {skipBtn}
               {closeBtn}
@@ -298,8 +319,9 @@ export default function Play({ deck, practice, orientation = 'vertical', setLabe
         <div className="meta">
           <span className="mono strong">{counter}</span>
           <span className="pill">{card.string}번줄</span>
+          {ranked && <span className="pill rk-pill">랭킹</span>}
           <div className="meta-actions">
-            {hintIcon}
+            {!ranked && hintIcon}
             {closeBtn}
           </div>
         </div>

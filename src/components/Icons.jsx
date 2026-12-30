@@ -135,3 +135,15 @@ export const IconImage = (p) => (
     <path d="M21 16l-5-5-8 9" />
   </svg>
 )
+
+export const IconTrophy = (p) => (
+  <svg {...line} {...p}>
+    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" />
+    <path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
+  </svg>
+)
+export const IconRefresh = (p) => (
+  <svg {...line} {...p}>
+    <path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5" />
+  </svg>
+)

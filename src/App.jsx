@@ -3,6 +3,7 @@ import Setup from './components/Setup.jsx'
 import Play from './components/Play.jsx'
 import End from './components/End.jsx'
 import ChordStudy from './components/ChordStudy.jsx'
+import RankingSection from './components/RankingSection.jsx'
 import ThemeSwitcher from './components/ThemeSwitcher.jsx'
 import { NOTE_SETS, buildDeck } from './lib/deck.js'
 import { buildFretDeck } from './lib/fretboard.js'
@@ -15,6 +16,7 @@ function SectionTabs({ section, onChange }) {
       {[
         ['notes', '음 · 지판'],
         ['chords', '코드 외우기'],
+        ['ranking', '랭킹'],
       ].map(([key, label]) => (
         <button
           key={key}
@@ -31,7 +33,7 @@ function SectionTabs({ section, onChange }) {
 }
 
 export default function App() {
-  const [section, setSection] = useState('notes') // notes | chords
+  const [section, setSection] = useState('notes') // notes | chords | ranking
   const [phase, setPhase] = useState('setup') // setup | play | end
   const [config, setConfig] = useState(null)
   const [deck, setDeck] = useState([])
@@ -67,6 +69,8 @@ export default function App() {
   )
 
   const tabs = <SectionTabs section={section} onChange={setSection} />
+
+  if (section === 'ranking') return <RankingSection topSlot={tabs} />
 
   if (section === 'chords') {
     return (
